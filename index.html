@@ -3,544 +3,2042 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Seg.B | LGU+ 결합할인 스텝퍼 (Page#2 → Page#3)</title>
+<title>B Seg. 결합할인 진단 v3.5.0 — LGU+ / SKT / KT</title>
 <style>
-:root{--bg:#0b0f14;--card:#121821;--muted:#9fb0c9;--fg:#e9f0ff;--line:#1c2532;--pill:#0e141d}
+:root{
+  --bg:#0b0f14;
+  --card:#121821;
+  --muted:#9fb0c9;
+  --fg:#e9f0ff;
+  --line:#1c2532;
+  --accent:#2c6fed;
+  --error:#ff4444;
+  --success:#4ade80;
+}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Apple SD Gothic Neo,Noto Sans KR,Helvetica,Arial}
-body{margin:0;background:linear-gradient(180deg,#08101a 0%,#0b0f14 80%);color:var(--fg)}
+body{margin:0;background:linear-gradient(180deg,#08101a 0%,#0b0f14 80%);color:var(--fg);min-height:100vh}
 .wrap{max-width:980px;margin:28px auto;padding:0 16px}
-h1{font-size:22px;margin:0 0 12px}
+h1{font-size:22px;margin:0 0 12px;font-weight:600}
+h2{font-size:16px;margin:0 0 8px;font-weight:500}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .hr{height:1px;background:var(--line);margin:14px 0}
 .muted{color:var(--muted);font-size:13px}
+.small{font-size:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-input[type="number"],input[type="text"]{width:100%;background:#0e141d;border:1px solid #293445;color:#e9f0ff;border-radius:10px;padding:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #28477a;background:#11233a;color:#dfe9ff;padding:10px 14px;border-radius:12px;cursor:pointer}
+.hide{display:none}
+
+.affiliate-box{
+  background:linear-gradient(135deg,#1a2f4a 0%,#0e1823 100%);
+  border:1px solid #28477a;
+  border-radius:12px;
+  padding:16px;
+  margin-top:12px;
+}
+.affiliate-title{
+  font-size:15px;
+  font-weight:600;
+  color:#7fb3ff;
+  margin-bottom:4px;
+}
+.affiliate-subtitle{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+.affiliate-benefit{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 12px;
+  background:rgba(0,0,0,0.2);
+  border-radius:8px;
+  margin-bottom:8px;
+}
+.affiliate-benefit:last-child{margin-bottom:0}
+.affiliate-requirement{
+  font-size:13px;
+  color:#b8c5d6;
+}
+.affiliate-discount{
+  font-size:14px;
+  font-weight:600;
+  color:var(--success);
+}
+
+.benefit-signal{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:16px;
+}
+.benefit-signal.green{
+  background:rgba(74,222,128,0.1);
+  color:#4ade80;
+  border:1px solid rgba(74,222,128,0.3);
+}
+.benefit-signal.yellow{
+  background:rgba(251,191,36,0.1);
+  color:#fbbf24;
+  border:1px solid rgba(251,191,36,0.3);
+}
+.benefit-signal.red{
+  background:rgba(255,68,68,0.1);
+  color:#ff4444;
+  border:1px solid rgba(255,68,68,0.3);
+}
+.benefit-signal.gray{
+  background:rgba(159,176,201,0.1);
+  color:#9fb0c9;
+  border:1px solid rgba(159,176,201,0.3);
+}
+.benefit-detail{
+  background:linear-gradient(135deg,#1a2f4a 0%,#0e1823 100%);
+  border:1px solid #28477a;
+  border-radius:12px;
+  padding:16px;
+  margin-top:12px;
+}
+.benefit-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 0;
+  border-bottom:1px solid rgba(40,71,122,0.3);
+}
+.benefit-row:last-child{border-bottom:none}
+.benefit-label{
+  font-size:13px;
+  color:#9fb0c9;
+}
+.benefit-value{
+  font-size:14px;
+  font-weight:500;
+  color:#e9f0ff;
+}
+.benefit-section{
+  margin-top:16px;
+  padding-top:16px;
+  border-top:1px solid rgba(40,71,122,0.5);
+}
+.benefit-section-title{
+  font-size:14px;
+  font-weight:600;
+  color:#7fb3ff;
+  margin-bottom:10px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid #28477a;
+  background:#11233a;
+  color:#dfe9ff;
+  padding:12px 16px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:14px;
+  transition:all 0.2s;
+}
+.btn:hover{background:#17355f;border-color:#2b5db1}
+.btn.primary{background:#17355f;border-color:#2b5db1}
 .btn.secondary{background:#0e141d;border-color:#324055}
 .btn.ghost{background:transparent;border-color:#334055;color:#a9b7d0}
-h2{font-size:16px;margin:0 0 8px}
-.item{background:#0e141d;border:1px dashed #2a3650;border-radius:12px;padding:12px;margin-top:10px}
-.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--pill);border:1px solid #263149;margin-right:6px}
-.best{border-color:#2c6fed;box-shadow:0 0 0 1px #2c6fed55}
-.badge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;border:1px solid #334058;background:#0f1722;margin-left:6px}
-.badge.ok{border-color:#2d704b}
-.badge.warn{border-color:#7a6b2c}
-.badge.bad{border-color:#7a2c2c}
-.tip{font-size:13px;color:#cfe0ff;background:#102237;border:1px solid #28477a;border-radius:12px;padding:8px 10px}
-.small{font-size:12px}
-.hide{display:none}
-label.radio{display:flex;align-items:center;gap:8px;margin:6px 0}
-.kv{display:flex;gap:8px;flex-wrap:wrap}
-.kv>div{background:#0e141d;border:1px solid #263149;border-radius:10px;padding:6px 10px;font-size:12px}
+
+label.radio{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:6px 0;
+  padding:10px;
+  border:1px solid transparent;
+  border-radius:10px;
+  cursor:pointer;
+  width:100%;
+  transition:all 0.2s;
+}
+label.radio:hover{
+  background:rgba(44,111,237,0.1);
+  border-color:rgba(44,111,237,0.3);
+}
+label.radio input[type="radio"]:checked + span{
+  color:var(--success);
+  font-weight:500;
+}
+
+input[type="number"]{
+  width:100%;
+  background:#0e141d;
+  border:1px solid #293445;
+  color:#e9f0ff;
+  border-radius:10px;
+  padding:10px;
+  font-size:14px;
+}
+input[type="number"]:focus{
+  outline:none;
+  border-color:var(--accent);
+}
+
+#error{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  background:var(--error);
+  color:white;
+  padding:12px 20px;
+  border-radius:10px;
+  font-size:13px;
+  max-width:400px;
+  z-index:1000;
+  display:none;
+  animation:slideUp 0.3s ease;
+}
+#error.show{display:block}
+@keyframes slideUp{
+  from{transform:translateY(100%);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+.result-box{
+  background:#0e141d;
+  border:1px solid #293445;
+  border-radius:12px;
+  padding:14px;
+  margin:8px 0;
+}
+.result-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:8px 0;
+}
+.result-label{color:var(--muted);font-size:14px}
+.result-value{font-size:14px;font-weight:500}
+.result-value.highlight{
+  color:var(--success);
+  font-size:18px;
+  font-weight:600;
+}
+
+.tip{
+  background:#102237;
+  border:1px solid #1e3a5f;
+  padding:10px;
+  border-radius:8px;
+  font-size:12px;
+  color:#a4c4ff;
+  margin-top:12px;
+}
+
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+.modal.hide{display:none}
+.modal-content{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  max-width:500px;
+  width:90%;
+  max-height:80vh;
+  overflow-y:auto;
+}
+.modal-close{
+  float:right;
+  font-size:24px;
+  font-weight:bold;
+  line-height:20px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:color 0.2s;
+}
+.modal-close:hover{
+  color:var(--fg);
+}
+
+.item{
+  background:#0e141d;
+  border:1px solid #293445;
+  border-radius:10px;
+  padding:12px;
+  margin:8px 0;
+}
+.famMember{
+  border-left:3px solid var(--accent);
+  margin-bottom:12px;
+}
+
+.badge{
+  font-size:11px;
+  background:#1e3a5f;
+  padding:2px 8px;
+  border-radius:12px;
+  color:#a4c4ff;
+  margin-left:6px;
+}
+
+.tooltip{
+  position:relative;
+  display:inline-block;
+  cursor:help;
+  font-size:14px;
+  color:var(--muted);
+}
+.tooltip-text{
+  visibility:hidden;
+  width:200px;
+  background-color:#1a2332;
+  color:#e9f0ff;
+  text-align:center;
+  border-radius:8px;
+  padding:8px;
+  position:absolute;
+  z-index:1;
+  bottom:125%;
+  left:50%;
+  margin-left:-100px;
+  opacity:0;
+  transition:opacity 0.3s;
+  font-size:12px;
+  border:1px solid #2a3650;
+}
+.tooltip:hover .tooltip-text{
+  visibility:visible;
+  opacity:1;
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+<h1>📊 B Seg. 결합할인 진단 <span class="badge">v3.5.0</span></h1>
 
-  <!-- ========== Page #2: 질문 스텝퍼 ========== -->
-  <div id="page2">
-    <h1>LG U+ 결합할인 · 질문(한 번에 하나)</h1>
-    <div class="card" id="qcard">
-      <div id="qbody"></div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn" id="nextBtn">다음</button>
-        <button class="btn ghost" id="resetBtn">처음으로</button>
-      </div>
-      <div class="hr"></div>
-      <div id="preview" class="muted">답변할 때마다 <b>현재 예상 결과</b>를 간단히 보여드립니다.</div>
+<div id="wizard" class="card">
+  <div id="qbody">
+    <div style="text-align:center;color:var(--muted);padding:40px 0">잠시만 기다려주세요...</div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <button id="prevBtn" class="btn ghost">← 이전</button>
+    <button id="nextBtn" class="btn primary">다음 →</button>
+  </div>
+</div>
+
+<div id="result" class="card hide">
+  <h2>📊 결합할인 진단 결과</h2>
+  <div class="result-box">
+    <div class="result-row">
+      <span class="result-label">현재 요금제</span>
+      <span class="result-value" id="basePlanName">-</span>
+    </div>
+    <div style="font-size:13px;color:var(--muted);margin-top:4px" id="basePlanDesc"></div>
+  </div>
+  <div class="result-box">
+    <div class="result-row">
+      <span class="result-label">정가</span>
+      <span class="result-value" id="priceOriginal">-</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">할인액</span>
+      <span class="result-value" style="color:var(--accent)" id="priceDiscount">-</span>
+    </div>
+    <div class="hr"></div>
+    <div class="result-row">
+      <span class="result-label" style="font-weight:600">최종 예상 요금</span>
+      <span class="result-value highlight" id="priceFinal">-</span>
     </div>
   </div>
-
-  <!-- ========== Page #3: 결과 화면 (분리) ========== -->
-  <div id="page3" class="hide">
-    <h1>진단 결과</h1>
-    <div class="card" id="result"></div>
-    <div class="hr"></div>
-    <div class="row">
-      <button class="btn secondary" id="backBtn">질문으로 돌아가기</button>
-    </div>
-    <div class="hr"></div>
-    <div class="muted small">※ 실제 적용 가능 여부는 통신사 내부 정책, 명의/주소 요건, 기존 약정·프로모션 상태에 따라 달라질 수 있습니다. 본 결과는 시뮬레이션이며 최종 할인은 개통·재약정 심사에서 확정됩니다.</div>
+  <div id="bestProgram" class="result-box hide" style="background:#102237;border-color:#28477a"></div>
+  <div id="alternatives" class="hide" style="margin-top:16px">
+    <h3 style="font-size:14px;margin-bottom:8px">다른 할인 옵션</h3>
+    <div id="altList"></div>
   </div>
+  <div class="row" style="margin-top:16px">
+    <button id="resetBtn" class="btn ghost">🔄 처음부터</button>
+    <button id="summaryBtn" class="btn secondary">📋 입력 요약</button>
+    <button id="detailBtn" class="btn secondary">🔍 상세 내역</button>
+    <button id="nextResultBtn" class="btn primary">💬 상담 받기</button>
+  </div>
+</div>
 
+<div id="affiliateCard" class="card hide" style="margin-top:20px">
+  <h2>💳 제휴카드 할인</h2>
+  <div id="affiliateContent"></div>
+</div>
+
+<div id="benefitCard" class="card hide" style="margin-top:20px">
+  <h2>🎁 혜택 진단</h2>
+  <div id="benefitContent"></div>
+</div>
+
+<div id="error"></div>
+
+<div id="summaryModal" class="modal hide">
+  <div class="modal-content">
+    <span class="modal-close" onclick="this.closest('.modal').classList.add('hide')">&times;</span>
+    <h3>📋 입력 요약</h3>
+    <div class="hr"></div>
+    <div id="summaryContent" style="white-space:pre-line;line-height:1.6"></div>
+  </div>
+</div>
+
+<div id="detailModal" class="modal hide">
+  <div class="modal-content">
+    <span class="modal-close" onclick="this.closest('.modal').classList.add('hide')">&times;</span>
+    <h3>🔍 할인 상세 내역</h3>
+    <div class="hr"></div>
+    <div id="detailContent"></div>
+  </div>
 </div>
 
 <script>
-/* ===== 데이터 테이블 ===== */
+(function(){
+'use strict';
+
+// 유틸
+const $ = s => document.querySelector(s);
+const won = n => `₩${(n||0).toLocaleString()}`;
+const tvIncluded = bundle => bundle === 'INTERNET_TV' || bundle === 'INTERNET_TV_PHONE';
+
+// 요금제 정보
 const BASE_PLANS = {
-  INTERNET: {
-    '100M': { name:'광랜안심 100', price:22000 },
-    '500M': { name:'기가슬림안심 500', price:33000 },
-    '1G'  : { name:'기가안심 1000', price:38500 }
-  },
-  INTERNET_PHONE: {
-    '100M': { name:'광랜안심 100 + 인터넷전화(모뎀설치식)', price:25300 },
-    '500M': { name:'기가슬림안심 500 + 인터넷전화(모뎀설치식)', price:36300 },
-    '1G'  : { name:'기가안심 1000 + 인터넷전화(모뎀설치식)', price:41800 }
-  },
-  INTERNET_TV: {
-    '100M': { name:'광랜안심 100 + 실속형 219채널', price:39600 },
-    '500M': { name:'기가슬림안심 500 + 실속형 219채널', price:45100 },
-    '1G'  : { name:'기가안심 1000 + 실속형 219채널', price:50600 }
-  },
-  INTERNET_TV_PHONE: {
-    '100M': { name:'광랜안심 100 + 실속형 219채널 + 인터넷전화 (모뎀 설치식)', price:42900 },
-    '500M': { name:'기가슬림안심 500 + 실속형 219채널 + 인터넷전화 (모뎀 설치식)', price:48400 },
-    '1G'  : { name:'기가안심 1000 + 실속형 219채널 + 인터넷전화 (모뎀 설치식)', price:53900 }
-  }
-};
-const EASY_NET_BY_SPEED = {'100M':5500,'500M':9900,'1G':13200};
-const EASY_MOBILE_PERLINE = {
-  '100M':{2:{A:2200,B:3300,C:4400},3:{A:3300,B:5500,C:6600},4:{A:4400,B:6600,C:8800}},
-  '500M':{2:{A:2200,B:3300,C:4400},3:{A:3300,B:5500,C:6600},4:{A:4400,B:6600,C:8800}},
-  '1G':{2:{A:2200,B:3300,C:4400},3:{A:3300,B:5500,C:6600},4:{A:4400,B:6600,C:8800}}
-};
-const TOGETHER_NET = 11000;
-const TOGETHER_PERLINE = {1:0,2:10000,3:14000,4:20000};
-
-/* ===== helpers ===== */
-const $=s=>document.querySelector(s);
-const won=n=>'₩'+(n||0).toLocaleString('ko-KR');
-const sum=a=>a.reduce((x,y)=>x+y,0);
-function bracket(a){ if(a==null||isNaN(a))return 'A'; if(a<69000)return 'A'; if(a<88000)return 'B'; return 'C'; }
-function resolveBundle(tv,ph){ if(tv==='YES'&&ph==='YES')return 'INTERNET_TV_PHONE'; if(tv==='YES')return 'INTERNET_TV'; if(ph==='YES')return 'INTERNET_PHONE'; return 'INTERNET'; }
-function pickBasePlan(speed,bundle){ const plan=BASE_PLANS[bundle][speed]; return {...plan,bundle}; }
-
-/* ===== state ===== */
-const state={
-  step:0,
-  inputs:{
-    internet_provider:null,               // LGU+
-    internet_speed:null,                  // 100M|500M|1G|UNKNOWN
-    bundle_tv:null, bundle_phone:null,    // YES/NO (모름 없음)
-    bundle:null,                          // INTERNET(_PHONE/_TV/_TV_PHONE)
-    mobile_provider_self:null,            // LGU+/SKT/KT/SK알뜰/KT알뜰/LG알뜰/UNKNOWN
-    mobile_amount_self:null,              // number|null|'UNKNOWN'
-    family_choice:null,                   // 'NONE' | 'HAVE'
-    family_members:[],                    // [{mobile_provider, monthly_amount:null|number|'UNKNOWN'}]
-    extra_choice:null,                    // 'NONE' | 'HAVE'
-    other_internet_lines:[]               // [{speed:'100M'|'500M'|'1G'|'UNKNOWN'}]
-  },
-  infer:{ price_candidates:[], picked_price:null, confidence:null } // 속도 역추정
-};
-
-/* ===== Question Steps (라디오/없어요/모르겠어요 반영) ===== */
-const steps=[
-  // 0) 통신사
-  {
-    id:'provider',
-    render(){
-      $('#qbody').innerHTML=`
-        <h2>현재 사용하는 <b>인터넷 통신사</b>를 선택해 주세요.</h2>
-        <label class="radio"><input type="radio" name="prov" value="LGU+"> LG유플러스</label>
-        <label class="radio"><input type="radio" name="prov" value="SK"> SK (이번 버전 미지원)</label>
-        <label class="radio"><input type="radio" name="prov" value="KT"> KT (이번 버전 미지원)</label>
-        <label class="radio"><input type="radio" name="prov" value="BTV"> BTV (미지원)</label>
-        <label class="radio"><input type="radio" name="prov" value="LG헬로비전"> LG헬로비전 (미지원)</label>
-        <label class="radio"><input type="radio" name="prov" value="딜라이브"> 딜라이브 (미지원)</label>
-        <div class="tip" style="margin-top:10px">본 프로토타입은 LG유플러스만 지원합니다.</div>`;
+  'LGU+': {
+    '100M': {
+      name:'U+ 라이트 100M', 
+      price:33000,
+      base_benefit: '현금 지원금 10만원 + 상품권 5만원',
+      extra_benefit: '현금 지원금 5만원'
     },
-    read(){
-      const v=(document.querySelector('input[name="prov"]:checked')||{}).value;
-      if(!v) return {ok:false,msg:'선택해주세요.'};
-      state.inputs.internet_provider=v;
-      if(v!=='LGU+'){ showPage3('이번 버전은 LG유플러스만 지원합니다.'); return {ok:true,jump:true}; }
-      return {ok:true};
+    '500M': {
+      name:'U+ 프리미엄 500M', 
+      price:44000,
+      base_benefit: '현금 지원금 15만원 + 상품권 10만원',
+      extra_benefit: '현금 지원금 10만원'
+    },
+    '1G': {
+      name:'U+ 기가 1G', 
+      price:55000,
+      base_benefit: '현금 지원금 20만원 + 상품권 15만원',
+      extra_benefit: '현금 지원금 15만원'
     }
   },
-  // 1) 속도
-  {
-    id:'speed',
-    render(){
-      $('#qbody').innerHTML=`
-        <h2>현재 인터넷 <b>속도</b>는 무엇인가요?</h2>
-        <label class="radio"><input type="radio" name="spd" value="100M"> 100M</label>
-        <label class="radio"><input type="radio" name="spd" value="500M"> 500M</label>
-        <label class="radio"><input type="radio" name="spd" value="1G"> 1G</label>
-        <label class="radio"><input type="radio" name="spd" value="UNKNOWN"> 잘 모르겠어요</label>
-        <div class="tip" style="margin-top:10px">모르면 IPTV/집전화 여부와 월 납부액으로 추정할 수 있어요.</div>`;
+  'SKT': {
+    '100M': {
+      name:'B 라이트 100M', 
+      price:35200,
+      base_benefit: '현금 지원금 10만원 + 상품권 5만원',
+      extra_benefit: '현금 지원금 5만원'
     },
-    read(){
-      const v=(document.querySelector('input[name="spd"]:checked')||{}).value;
-      if(!v) return {ok:false,msg:'선택해주세요.'};
-      state.inputs.internet_speed=v; return {ok:true};
+    '500M': {
+      name:'B 프리미엄 500M', 
+      price:41800,
+      base_benefit: '현금 지원금 15만원 + 상품권 10만원',
+      extra_benefit: '현금 지원금 10만원'
+    },
+    '1G': {
+      name:'B 기가 1G', 
+      price:52800,
+      base_benefit: '현금 지원금 20만원 + 상품권 15만원',
+      extra_benefit: '현금 지원금 15만원'
     }
   },
-  // 2) IPTV 여부 (모름 삭제)
-  {
-    id:'tv',
-    render(){
-      $('#qbody').innerHTML=`
-        <h2>IPTV를 함께 이용 중이신가요?</h2>
-        <label class="radio"><input type="radio" name="tv" value="YES"> 예</label>
-        <label class="radio"><input type="radio" name="tv" value="NO"> 아니오</label>`;
+  'KT': {
+    '100M': {
+      name:'슬림 100M', 
+      price:30250,
+      base_benefit: '현금 지원금 10만원 + 상품권 5만원',
+      extra_benefit: '현금 지원금 5만원'
     },
-    read(){
-      const v=(document.querySelector('input[name="tv"]:checked')||{}).value;
-      if(!v) return {ok:false,msg:'선택해주세요.'};
-      state.inputs.bundle_tv=v; return {ok:true};
-    }
-  },
-  // 3) 집전화 여부 (모름 삭제)
-  {
-    id:'phone',
-    render(){
-      $('#qbody').innerHTML=`
-        <h2>집전화를 함께 이용 중이신가요?</h2>
-        <label class="radio"><input type="radio" name="ph" value="YES"> 예</label>
-        <label class="radio"><input type="radio" name="ph" value="NO"> 아니오</label>`;
+    '500M': {
+      name:'에센스 500M', 
+      price:38500,
+      base_benefit: '현금 지원금 15만원 + 상품권 10만원',
+      extra_benefit: '현금 지원금 10만원'
     },
-    read(){
-      const v=(document.querySelector('input[name="ph"]:checked')||{}).value;
-      if(!v) return {ok:false,msg:'선택해주세요.'};
-      state.inputs.bundle_phone=v;
-      state.inputs.bundle=resolveBundle(state.inputs.bundle_tv,state.inputs.bundle_phone);
-      return {ok:true};
-    }
-  },
-  // 4) 속도 모름 → 월요금 후보/직접 입력으로 추정
-  {
-    id:'infer',
-    render(){
-      if(state.inputs.internet_speed!=='UNKNOWN'){ return {skip:true}; }
-      const b = state.inputs.bundle;
-      const cands=['100M','500M','1G'].map(s=>({speed:s, ...BASE_PLANS[b][s]}));
-      state.infer.price_candidates=cands;
-      const radios=cands.map((p,i)=>`<label class="radio"><input type="radio" name="pick" value="${i}"> ${p.name} · ${won(p.price)}</label>`).join('');
-      $('#qbody').innerHTML=`
-        <h2>월 납부액과 가장 가까운 금액을 선택해 주세요.</h2>
-        <div class="item">${radios}
-          <div class="hr"></div>
-          <div>또는 직접 입력(원)</div>
-          <input type="number" id="direct_price" min="0" step="1000" placeholder="예: 45100"/>
-        </div>
-        <div class="tip" style="margin-top:10px">±2천원: 확실 · ±5천원: 추정 · 그 외: 낮은 확실도</div>`;
-    },
-    read(){
-      if(state.inputs.internet_speed!=='UNKNOWN'){ return {ok:true}; }
-      const sel=(document.querySelector('input[name="pick"]:checked')||{}).value;
-      const direct=Number($('#direct_price')?.value||'');
-      let picked=null,diff=0;
-      if(sel!==''){
-        picked=state.infer.price_candidates[Number(sel)];
-      }else if(!isNaN(direct)&&direct>0){
-        let best=null,bd=Infinity;
-        for(const c of state.infer.price_candidates){ const d=Math.abs(c.price-direct); if(d<bd){bd=d;best=c;} }
-        picked=best; diff=bd;
-      }else return {ok:false,msg:'라디오 선택 또는 금액을 입력해주세요.'};
-      state.inputs.internet_speed=picked.speed;
-      state.infer.picked_price=picked.price;
-      state.infer.confidence=diff<=2000?'확실':(diff<=5000?'추정':'낮음');
-      return {ok:true};
-    }
-  },
-  // 5) 본인 휴대폰 통신사
-  {
-    id:'mprov',
-    render(){
-      $('#qbody').innerHTML=`
-        <h2>본인 <b>휴대폰 통신사</b>는 무엇인가요?</h2>
-        <label class="radio"><input type="radio" name="mp" value="LGU+"> LG유플러스</label>
-        <label class="radio"><input type="radio" name="mp" value="SKT"> SKT</label>
-        <label class="radio"><input type="radio" name="mp" value="KT"> KT</label>
-        <label class="radio"><input type="radio" name="mp" value="SK알뜰"> SK알뜰</label>
-        <label class="radio"><input type="radio" name="mp" value="KT알뜰"> KT알뜰</label>
-        <label class="radio"><input type="radio" name="mp" value="LG알뜰"> LG알뜰</label>
-        <label class="radio"><input type="radio" name="mp" value="UNKNOWN"> 잘 모르겠어요</label>
-        <div class="tip" style="margin-top:10px">참 쉬움/투게더는 <b>LG유플러스</b> 회선만 결합 카운트됩니다.</div>`;
-    },
-    read(){
-      const v=(document.querySelector('input[name="mp"]:checked')||{}).value;
-      if(!v) return {ok:false,msg:'선택해주세요.'};
-      state.inputs.mobile_provider_self=v; return {ok:true};
-    }
-  },
-  // 6) 본인 월요금 (모르겠어요 라디오)
-  {
-    id:'mamt',
-    render(){
-      $('#qbody').innerHTML=`
-        <h2>본인 휴대폰 <b>월요금</b>을 알려주세요.</h2>
-        <label class="radio"><input type="radio" name="ma" value="UNKNOWN"> 모르겠어요</label>
-        <div class="item">
-          <label>직접 입력(원)</label>
-          <input type="number" id="mamt_input" min="0" step="1000" placeholder="예: 89000"/>
-        </div>
-        <div class="tip" style="margin-top:10px">입력하지 않으면 기본값으로 계산합니다. (참 쉬움: <₩69,000 / 투게더: 미적격)</div>`;
-    },
-    read(){
-      const sel=(document.querySelector('input[name="ma"]:checked')||{}).value;
-      const v=Number($('#mamt_input').value||'');
-      if(sel==='UNKNOWN'){ state.inputs.mobile_amount_self='UNKNOWN'; return {ok:true}; }
-      state.inputs.mobile_amount_self=(isNaN(v)||v<=0)? null : v; return {ok:true};
-    }
-  },
-  // 7) 가족 회선 유무 (없어요 라디오, 최상단)
-  {
-    id:'fam_any',
-    render(){
-      $('#qbody').innerHTML=`
-        <h2>가족 <b>휴대폰 회선</b>이 있나요?</h2>
-        <label class="radio"><input type="radio" name="fa" value="NONE"> 없어요</label>
-        <label class="radio"><input type="radio" name="fa" value="HAVE"> 있어요</label>`;
-    },
-    read(){
-      const v=(document.querySelector('input[name="fa"]:checked')||{}).value;
-      if(!v) return {ok:false,msg:'선택해주세요.'};
-      state.inputs.family_choice=v;
-      if(v==='NONE') state.inputs.family_members=[];
-      return {ok:true};
-    }
-  },
-  // 8) 가족 회선 배치 입력 (있어요 선택시에만)
-  {
-    id:'fam_batch',
-    render(){
-      if(state.inputs.family_choice!=='HAVE') return {skip:true};
-      $('#qbody').innerHTML=`
-        <h2>가족 회선을 입력해 주세요.</h2>
-        <div id="famList"></div>
-        <div class="row" style="margin-top:8px">
-          <button class="btn secondary" id="addFam">+ 회선 추가</button>
-          <button class="btn ghost" id="clearFam">모두 삭제</button>
-        </div>
-        <div class="tip" style="margin-top:10px">LG유플러스 회선만 결합 카운트됩니다. 금액은 모르면 비워두세요.</div>`;
-      $('#addFam').onclick=()=>addFamilyRow();
-      $('#clearFam').onclick=()=>{$('#famList').innerHTML='';};
-    },
-    read(){
-      if(state.inputs.family_choice!=='HAVE') return {ok:true};
-      const rows=[...document.querySelectorAll('.famRow')];
-      state.inputs.family_members=rows.map(r=>{
-        const prov=(r.querySelector('input[name^="fprov"]:checked')||{}).value||'';
-        const selUnknown=r.querySelector('input[name^="famt_unknown"]:checked');
-        const amtRaw=Number(r.querySelector('.famt')?.value||'');
-        const amt = selUnknown?.value==='UNKNOWN' ? 'UNKNOWN' : (isNaN(amtRaw)||amtRaw<=0? null:amtRaw);
-        return {mobile_provider:prov, monthly_amount:amt};
-      }).filter(x=>x.mobile_provider);
-      return {ok:true};
-    }
-  },
-  // 9) 추가 인터넷 회선 유무 (친절 문구, 없어요 최상단)
-  {
-    id:'extra_any',
-    render(){
-      $('#qbody').innerHTML=`
-        <h2>다른 주소에 고객님이나 가족 이름으로 가입된 <b>LG유플러스 인터넷</b>이 있나요?</h2>
-        <label class="radio"><input type="radio" name="ex" value="NONE"> 없어요</label>
-        <label class="radio"><input type="radio" name="ex" value="HAVE"> 있어요</label>`;
-    },
-    read(){
-      const v=(document.querySelector('input[name="ex"]:checked')||{}).value;
-      if(!v) return {ok:false,msg:'선택해주세요.'};
-      state.inputs.extra_choice=v;
-      if(v==='NONE') state.inputs.other_internet_lines=[];
-      return {ok:true};
-    }
-  },
-  // 10) 추가 인터넷 회선 배치 입력
-  {
-    id:'extra_batch',
-    render(){
-      if(state.inputs.extra_choice!=='HAVE') return {skip:true};
-      $('#qbody').innerHTML=`
-        <h2>추가 인터넷 회선의 <b>속도</b>를 입력해 주세요.</h2>
-        <div id="lineList"></div>
-        <div class="row" style="margin-top:8px">
-          <button class="btn secondary" id="addLine">+ 회선 추가</button>
-          <button class="btn ghost" id="clearLine">모두 삭제</button>
-        </div>
-        <div class="tip" style="margin-top:10px">모르면 100M로 계산합니다.</div>`;
-      $('#addLine').onclick=()=>addLineRow();
-      $('#clearLine').onclick=()=>{$('#lineList').innerHTML='';};
-    },
-    read(){
-      if(state.inputs.extra_choice!=='HAVE') return {ok:true};
-      const rows=[...document.querySelectorAll('.lineRow')];
-      state.inputs.other_internet_lines=rows.map(r=>{
-        const v=(r.querySelector('input[name^="lspeed"]:checked')||{}).value||'100M';
-        return {speed:v};
-      });
-      return {ok:true};
+    '1G': {
+      name:'프리미엄 1G', 
+      price:49500,
+      base_benefit: '현금 지원금 20만원 + 상품권 15만원',
+      extra_benefit: '현금 지원금 15만원'
     }
   }
+};
+
+// 추가 회선 기준 요금
+const EXTRA_BASE_PLANS = {
+  'SKT': {
+    '100M': {name:'B 라이트 100M', price:35200},
+    '500M': {name:'B 프리미엄 500M', price:41800},
+    '1G': {name:'B 기가 1G', price:52800}
+  }
+};
+
+// 가정값 처리
+function assumedBy(provider) {
+  if(!provider) return 20000;
+  // 대형3사: 65,000원 통일
+  if(provider === 'LGU+' || provider === 'KT' || provider === 'SKT') return 65000;
+  // 알뜰폰: 20,000원 통일  
+  if(provider.includes('MVNO')) return 20000;
+  return 20000;
+}
+
+function resolveBundle(tv, phone) {
+  if(tv === 'YES' && phone === 'YES') return 'INTERNET_TV_PHONE';
+  if(tv === 'YES' && phone === 'NO') return 'INTERNET_TV';
+  if(tv === 'NO' && phone === 'YES') return 'INTERNET_PHONE';
+  return 'INTERNET';
+}
+
+// 혜택 금액 파싱 함수 (텍스트에서 숫자 추출)
+function parseBenefitAmount(text) {
+  if(!text) return 0;
+  const matches = text.match(/(\d+)만원/g);
+  if(!matches) return 0;
+  let total = 0;
+  matches.forEach(match => {
+    const num = parseInt(match.replace('만원', ''));
+    if(!isNaN(num)) total += num;
+  });
+  return total;
+}
+
+function pickBasePlan(provider, speed, bundle) {
+  if(!provider || !speed || speed === 'UNKNOWN') return null;
+  const plans = BASE_PLANS[provider];
+  if(!plans) return null;
+  const plan = plans[speed];
+  if(!plan) return null;
+  
+  const priceMap = {
+    'INTERNET': plan.price,
+    'INTERNET_TV': Math.floor(plan.price * 1.15),
+    'INTERNET_PHONE': Math.floor(plan.price * 1.05),
+    'INTERNET_TV_PHONE': Math.floor(plan.price * 1.2)
+  };
+  
+  return {
+    name: plan.name + (bundle === 'INTERNET_TV_PHONE' ? ' + TV + 전화' :
+                       bundle === 'INTERNET_TV' ? ' + TV' :
+                       bundle === 'INTERNET_PHONE' ? ' + 전화' : ''),
+    price: priceMap[bundle] || plan.price
+  };
+}
+
+// 상태 관리
+const createInitialState = () => ({
+  step: 0,
+  inputs: {
+    internet_provider: null,
+    internet_speed: null,
+    bundle_tv: null,
+    bundle_phone: null,
+    bundle: null,
+    mobile_provider_self: null,
+    mobile_amount_self: null,
+    mobile_choice: null,
+    family_choice: null,
+    family_members: [],
+    skt_tenure: null,
+    extra_choice: null,
+    other_internet_lines: []
+  },
+  assumed: [],
+  _billPicked: null
+});
+
+let state = createInitialState();
+let steps = [];
+
+// 할인 프로그램 룰
+// LGU+ 참 쉬운 가족결합 - 1개부터 적용 가능 (등급 기준 수정)
+const LG_EASY_NET = {'100M':5500,'500M':9900,'1G':13200};
+const LG_EASY_MOB = {
+  '100M':{1:{A:0,B:0,C:0},2:{A:2200,B:3300,C:4400},3:{A:3300,B:5500,C:6600},4:{A:4400,B:6600,C:8800}},
+  '500M':{1:{A:0,B:0,C:0},2:{A:2200,B:3300,C:4400},3:{A:3300,B:5500,C:6600},4:{A:4400,B:6600,C:8800}},
+  '1G':  {1:{A:0,B:0,C:0},2:{A:2200,B:3300,C:4400},3:{A:3300,B:5500,C:6600},4:{A:4400,B:6600,C:8800}}
+};
+
+// LGU+ 투게더 결합 - 인터넷 할인 차등, 회선당 할인
+const LG_TOGETHER_NET = {'100M':0,'500M':11000,'1G':11000};
+const LG_TOGETHER_PER = {1:0,2:10000,3:14000,4:20000};
+
+// SKT 요즘가족결합
+const SK_YOUNG_NET = {'100M':4400,'500M':11000,'1G':13200};
+const SK_YOUNG_EXTRA = {'100M':4400,'500M':11000,'1G':13200};
+const SK_YOUNG_PER = {
+  '100M':{'1':3500,'2':7000,'3-5':18000},
+  '500M':{'1':3500,'2':7000,'3':18000,'4':22000,'5':27000},
+  '1G':  {'1':3500,'2':7000,'3':18000,'4':22000,'5':27000}
+};
+
+// SKT 알뜰결합
+const SK_MVNO_BY = {
+  '100M':{'true':2200,'false':2200},
+  '500M':{'true':5500,'false':4400},
+  '1G':  {'true':5500,'false':4400}
+};
+
+// SKT 패밀리결합
+const SK_FAMILY_EXTRA = {'100M':5500,'500M':11000,'1G':11000};
+
+// SKT 온가족할인
+const SK_ON_INT_PCT = {'<10':10,'10-19':20,'20-29':30,'>=30':50};
+const SK_ON_MOB_PCT = {'<10':0,'10-19':0,'20-29':10,'>=30':30};
+
+// KT 패밀리 결합 - 추가 인터넷 회선 할인
+const KT_FAMILY_EXTRA = {'100M':5500,'500M':11000,'1G':11000};
+
+// KT 총액 결합할인 - 복잡한 테이블
+const KT_TOTAL_INT = {
+  '100M': [
+    {min:0, max:21999, discount:1650},
+    {min:22000, max:64899, discount:3300},
+    {min:64900, max:999999999, discount:5500}
+  ],
+  '500M': [
+    {min:0, max:21999, discount:2200},
+    {min:22000, max:999999999, discount:5500}
+  ],
+  '1G': [
+    {min:0, max:21999, discount:2200},
+    {min:22000, max:999999999, discount:5500}
+  ]
+};
+
+const KT_TOTAL_MOB = {
+  '100M': [
+    {min:0, max:64899, discount:0},
+    {min:64900, max:108899, discount:3300},
+    {min:108900, max:141899, discount:14300},
+    {min:141900, max:174899, discount:18700},
+    {min:174900, max:999999999, discount:23100}
+  ],
+  '500M': [
+    {min:0, max:64899, discount:0},
+    {min:64900, max:108899, discount:5500},
+    {min:108900, max:141899, discount:16610},
+    {min:141900, max:174899, discount:22110},
+    {min:174900, max:999999999, discount:27610}
+  ],
+  '1G': [
+    {min:0, max:64899, discount:0},
+    {min:64900, max:108899, discount:5500},
+    {min:108900, max:141899, discount:16610},
+    {min:141900, max:174899, discount:22110},
+    {min:174900, max:999999999, discount:27610}
+  ]
+};
+
+// KT 정액 결합할인
+const KT_FIXED_PER = [
+  {min:0, max:36999, discount:0},
+  {min:37000, max:60999, discount:3000},
+  {min:61000, max:76999, discount:5000},
+  {min:77000, max:999999999, discount:7000}
 ];
 
-/* ===== 배치 입력 UI 생성 ===== */
-function addFamilyRow(){
-  const host=$('#famList'); const idx=host.children.length;
-  const div=document.createElement('div'); div.className='item famRow';
-  div.innerHTML=`
-    <div>회선 ${idx+1}</div>
-    <label class="radio"><input type="radio" name="fprov_${idx}" value="LGU+"> LG유플러스</label>
-    <label class="radio"><input type="radio" name="fprov_${idx}" value="SKT"> SKT</label>
-    <label class="radio"><input type="radio" name="fprov_${idx}" value="KT"> KT</label>
-    <label class="radio"><input type="radio" name="fprov_${idx}" value="SK알뜰"> SK알뜰</label>
-    <label class="radio"><input type="radio" name="fprov_${idx}" value="KT알뜰"> KT알뜰</label>
-    <label class="radio"><input type="radio" name="fprov_${idx}" value="LG알뜰"> LG알뜰</label>
-    <div class="hr"></div>
-    <label class="radio"><input type="radio" name="famt_unknown_${idx}" value="UNKNOWN"> 월요금 모르겠어요</label>
-    <div class="item">
-      <label>월요금 직접 입력(원)</label>
-      <input type="number" class="famt" min="0" step="1000" placeholder="예: 45000"/>
-    </div>
-    <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="this.closest('.famRow').remove()">삭제</button></div>`;
-  host.appendChild(div);
-}
-function addLineRow(){
-  const host=$('#lineList'); const idx=host.children.length;
-  const div=document.createElement('div'); div.className='item lineRow';
-  div.innerHTML=`
-    <div>추가 회선 ${idx+1} 속도</div>
-    <label class="radio"><input type="radio" name="lspeed_${idx}" value="100M" checked> 100M</label>
-    <label class="radio"><input type="radio" name="lspeed_${idx}" value="500M"> 500M</label>
-    <label class="radio"><input type="radio" name="lspeed_${idx}" value="1G"> 1G</label>`;
-  host.appendChild(div);
-}
+// KT 프리미엄 싱글결합
+const KT_PREMIUM_INT = {'100M':0,'500M':5500,'1G':5500};
+const KT_PREMIUM_PCT = {'100M':0,'500M':25,'1G':25};
 
-/* ===== 시뮬레이터 ===== */
-function calc_EasyFamily(I){
-  if(I.internet_provider!=='LGU+') return null;
-  if(!['100M','500M','1G'].includes(I.internet_speed)) return null;
-  const sp=I.internet_speed, net=EASY_NET_BY_SPEED[sp];
-  const mobiles=[];
-  if(I.mobile_provider_self==='LGU+') mobiles.push({amount:I.mobile_amount_self});
-  for(const m of (I.family_members||[])) if(m.mobile_provider==='LGU+') mobiles.push({amount:m.monthly_amount});
-  const mob=mobiles.slice(0,4);
-  let mobile=0;
-  if(mob.length>=2){
-    const n=Math.min(mob.length,4);
-    for(const m of mob){ const b=bracket(m.amount==='UNKNOWN'?null:m.amount); mobile+=EASY_MOBILE_PERLINE[sp][n][b]; }
+// KT 알뜰폰 결합 (신규)
+const KT_MVNO_NET = {'100M':3300,'500M':11000,'1G':11000};
+
+// LG 인터넷 추가회선 할인 (신규)
+const LG_EXTRA_NET = 5500;
+
+// 제휴카드 할인 정보
+const AFFILIATE_CARDS = {
+  'SKT': {
+    name: 'B롯데카드',
+    benefits: [
+      {requirement: '전월 50만원 이상', discount: 10000},
+      {requirement: '전월 100만원 이상', discount: 20000}
+    ]
+  },
+  'LGU+': {
+    name: 'LG U⁺ 현대카드M Edition3',
+    subtitle: '(통신할인형2.0)',
+    benefits: [
+      {requirement: '전월 50만원 이상', discount: 15000},
+      {requirement: '전월 100만원 이상', discount: 25000}
+    ]
+  },
+  'KT': {
+    name: 'KT 현대카드M Edition3',
+    subtitle: '(청구할인형)',
+    benefits: [
+      {requirement: '전월 30만원 이상', discount: 13000},
+      {requirement: '전월 70만원 이상', discount: 18000}
+    ]
   }
-  const lines=(I.other_internet_lines||[]).slice(0,2);
-  const extra=sum(lines.map(l=>EASY_NET_BY_SPEED[l.speed]||5500));
-  return { program:'LGU+::참 쉬운 가족결합', breakdown:{net:net,mobile:mobile,extra:extra}, total: net+mobile+extra };
+};
+
+// 질문 스텝 정의
+function getSteps() {
+  return [
+    {
+      id: 'prov',
+      render() {
+        $('#qbody').innerHTML = `
+          <h2>현재 사용하는 <b>인터넷 통신사</b>는 어디인가요?</h2>
+          <label class="radio"><input type="radio" name="prov" value="LGU+"><span>LG유플러스</span></label>
+          <label class="radio"><input type="radio" name="prov" value="SKT"><span>SKT</span></label>
+          <label class="radio"><input type="radio" name="prov" value="KT"><span>KT</span></label>
+        `;
+      },
+      read() {
+        const v = (document.querySelector('input[name="prov"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'통신사를 선택해주세요.'};
+        state.inputs.internet_provider = v;
+        return {ok:true};
+      }
+    },
+    {
+      id: 'speed',
+      render() {
+        $('#qbody').innerHTML = `
+          <h2>현재 인터넷 <b>속도</b>는 무엇인가요?
+            <span class="tooltip">ℹ️
+              <span class="tooltip-text">통신사 앱이나 고지서에서 확인할 수 있어요. 모르셔도 괜찮아요!</span>
+            </span>
+          </h2>
+          <label class="radio"><input type="radio" name="spd" value="100M"><span>100M</span></label>
+          <label class="radio"><input type="radio" name="spd" value="500M"><span>500M</span></label>
+          <label class="radio"><input type="radio" name="spd" value="1G"><span>1G (기가)</span></label>
+          <label class="radio"><input type="radio" name="spd" value="UNKNOWN"><span>잘 모르겠어요</span></label>
+          <div class="tip">💡 모르셔도 월요금이나 사용인원으로 추정 가능해요</div>
+        `;
+      },
+      read() {
+        const v = (document.querySelector('input[name="spd"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'속도를 선택해주세요.'};
+        state.inputs.internet_speed = v;
+        state._billPicked = null;
+        return {ok:true};
+      }
+    },
+    {
+      id: 'tv',
+      render() {
+        $('#qbody').innerHTML = `
+          <h2>IPTV를 함께 이용 중이신가요?</h2>
+          <label class="radio"><input type="radio" name="tv" value="YES"><span>예</span></label>
+          <label class="radio"><input type="radio" name="tv" value="NO"><span>아니오</span></label>
+        `;
+      },
+      read() {
+        const v = (document.querySelector('input[name="tv"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'IPTV 이용 여부를 선택해주세요.'};
+        state.inputs.bundle_tv = v;
+        return {ok:true};
+      }
+    },
+    {
+      id: 'phone',
+      render() {
+        $('#qbody').innerHTML = `
+          <h2>집전화를 함께 이용 중이신가요?</h2>
+          <label class="radio"><input type="radio" name="ph" value="YES"><span>예</span></label>
+          <label class="radio"><input type="radio" name="ph" value="NO"><span>아니오</span></label>
+        `;
+      },
+      read() {
+        const v = (document.querySelector('input[name="ph"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'집전화 이용 여부를 선택해주세요.'};
+        state.inputs.bundle_phone = v;
+        state.inputs.bundle = resolveBundle(state.inputs.bundle_tv, state.inputs.bundle_phone);
+        return {ok:true};
+      }
+    },
+    {
+      id: 'bill_est',
+      render() {
+        if(state.inputs.internet_speed !== 'UNKNOWN') return {skip:true};
+        $('#qbody').innerHTML = `
+          <h2>현재 인터넷 <b>월요금</b>은 얼마인가요?</h2>
+          <label class="radio"><input type="radio" name="bill" value="30000"><span>3만원 이하</span></label>
+          <label class="radio"><input type="radio" name="bill" value="40000"><span>3~4만원대</span></label>
+          <label class="radio"><input type="radio" name="bill" value="50000"><span>5만원대</span></label>
+          <label class="radio"><input type="radio" name="bill" value="60000"><span>6만원 이상</span></label>
+          <label class="radio"><input type="radio" name="bill" value="UNKNOWN"><span>잘 모르겠어요</span></label>
+          <div class="tip">💡 IPTV와 집전화를 포함한 총 요금입니다</div>
+        `;
+      },
+      read() {
+        if(state.inputs.internet_speed !== 'UNKNOWN') return {ok:true};
+        const v = (document.querySelector('input[name="bill"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'월요금 범위를 선택해주세요.'};
+        state._billPicked = v;
+        const bundle = state.inputs.bundle;
+        if(v === '30000') {
+          state.inputs.internet_speed = '100M';
+          state.assumed.push('인터넷 속도: 100M로 가정 (월요금 기준)');
+        } else if(v === '40000') {
+          state.inputs.internet_speed = bundle === 'INTERNET' ? '1G' : '100M';
+          state.assumed.push('인터넷 속도: ' + state.inputs.internet_speed + '로 가정 (월요금 기준)');
+        } else if(v === '50000') {
+          if(bundle === 'INTERNET_TV_PHONE') {
+            state.inputs.internet_speed = '500M';
+          } else if(bundle === 'INTERNET_TV' || bundle === 'INTERNET_PHONE') {
+            state.inputs.internet_speed = '1G';
+          } else {
+            state.inputs.internet_speed = '1G';
+          }
+          state.assumed.push('인터넷 속도: ' + state.inputs.internet_speed + '로 가정 (월요금 기준)');
+        } else if(v === '60000') {
+          state.inputs.internet_speed = '1G';
+          state.assumed.push('인터넷 속도: 1G로 가정 (월요금 기준)');
+        }
+        return {ok:true};
+      }
+    },
+    {
+      id: 'fallback',
+      render() {
+        if(state.inputs.internet_speed !== 'UNKNOWN') return {skip:true};
+        if(state._billPicked !== 'UNKNOWN') return {skip:true};
+        $('#qbody').innerHTML = `
+          <h2>집에서 인터넷을 <b>몇 명이 사용</b>하나요?</h2>
+          <label class="radio"><input type="radio" name="users" value="1-2"><span>1~2명</span></label>
+          <label class="radio"><input type="radio" name="users" value="3-4"><span>3~4명</span></label>
+          <label class="radio"><input type="radio" name="users" value="5+"><span>5명 이상</span></label>
+          <div class="tip">💡 동시에 사용하는 인원 기준입니다</div>
+        `;
+      },
+      read() {
+        if(state.inputs.internet_speed !== 'UNKNOWN') return {ok:true};
+        if(state._billPicked !== 'UNKNOWN') return {ok:true};
+        const v = (document.querySelector('input[name="users"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'사용 인원을 선택해주세요.'};
+        if(v === '1-2') {
+          state.inputs.internet_speed = '100M';
+          state.assumed.push('인터넷 속도: 100M로 가정 (1~2명 사용 기준)');
+        } else if(v === '3-4') {
+          state.inputs.internet_speed = '500M';
+          state.assumed.push('인터넷 속도: 500M로 가정 (3~4명 사용 기준)');
+        } else {
+          state.inputs.internet_speed = '1G';
+          state.assumed.push('인터넷 속도: 1G로 가정 (5명 이상 사용 기준)');
+        }
+        return {ok:true};
+      }
+    },
+    {
+      id: 'mprov',
+      render() {
+        $('#qbody').innerHTML = `
+          <h2>본인 <b>휴대폰 통신사</b>는 무엇인가요?</h2>
+          <label class="radio"><input type="radio" name="mp" value="LGU+"><span>LG유플러스</span></label>
+          <label class="radio"><input type="radio" name="mp" value="SKT"><span>SKT</span></label>
+          <label class="radio"><input type="radio" name="mp" value="KT"><span>KT</span></label>
+          <label class="radio"><input type="radio" name="mp" value="LG_MVNO"><span>LG알뜰폰</span></label>
+          <label class="radio"><input type="radio" name="mp" value="SK_MVNO"><span>SK알뜰폰</span></label>
+          <label class="radio"><input type="radio" name="mp" value="KT_MVNO"><span>KT알뜰폰</span></label>
+          <label class="radio"><input type="radio" name="mp" value="NONE"><span>휴대폰 없음</span></label>
+        `;
+      },
+      read() {
+        const v = (document.querySelector('input[name="mp"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'휴대폰 통신사를 선택해주세요.'};
+        if(v === 'NONE') {
+          state.inputs.mobile_provider_self = null;
+          state.inputs.mobile_amount_self = null;
+          state.inputs.mobile_choice = 'NONE';
+        } else {
+          state.inputs.mobile_provider_self = v;
+          state.inputs.mobile_choice = 'HAVE';
+        }
+        return {ok:true};
+      }
+    },
+    {
+      id: 'mamt',
+      render() {
+        if(state.inputs.mobile_choice === 'NONE') return {skip:true};
+        $('#qbody').innerHTML = `
+          <h2>본인 휴대폰 <b>월요금</b>을 알려주세요</h2>
+          <label class="radio"><input type="radio" name="ma" value="UNKNOWN"><span>모르겠어요</span></label>
+          <div class="item">
+            <label>직접 입력(원)</label>
+            <input type="number" id="mamt" min="0" step="1000" placeholder="예: 69000"/>
+          </div>
+          <div class="tip">💡 통신사 앱에서 확인할 수 있어요</div>
+        `;
+        const radioEl = document.querySelector('input[name="ma"]');
+        const inputEl = $('#mamt');
+        if(radioEl && inputEl) {
+          radioEl.onchange = () => {inputEl.value = '';};
+          inputEl.oninput = () => {
+            if(inputEl.value && radioEl.checked) radioEl.checked = false;
+          };
+        }
+      },
+      read() {
+        if(state.inputs.mobile_choice === 'NONE') return {ok:true};
+        const sel = (document.querySelector('input[name="ma"]:checked')||{}).value;
+        const v = Number($('#mamt')?.value || '');
+        state.inputs.mobile_amount_self = (sel === 'UNKNOWN') ? 'UNKNOWN' : 
+                                          (isNaN(v) || v <= 0 ? null : v);
+        if(sel === 'UNKNOWN') {
+          const prov = state.inputs.mobile_provider_self;
+          state.assumed.push(`본인 휴대폰 요금: ${assumedBy(prov).toLocaleString()}원으로 가정`);
+        }
+        return {ok:true};
+      }
+    },
+    {
+      id: 'fam_any',
+      render() {
+        const p = state.inputs.internet_provider;
+        const label = (p === 'LGU+' ? 'LG유플러스나 LG알뜰폰' :
+                       p === 'SKT' ? 'SKT나 SK알뜰폰' : 
+                       'KT나 KT알뜰폰');
+        $('#qbody').innerHTML = `
+          <h2>가족 중에 <b>${label}</b>을 사용 중인 분이 있나요?</h2>
+          <label class="radio"><input type="radio" name="fa" value="NONE"><span>없어요</span></label>
+          <label class="radio"><input type="radio" name="fa" value="HAVE"><span>있어요</span></label>
+        `;
+      },
+      read() {
+        const v = (document.querySelector('input[name="fa"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'선택해주세요.'};
+        state.inputs.family_choice = v;
+        if(v === 'NONE') state.inputs.family_members = [];
+        return {ok:true};
+      }
+    },
+    {
+      id: 'fam_batch',
+      render() {
+        if(state.inputs.family_choice !== 'HAVE') return {skip:true};
+        const p = state.inputs.internet_provider;
+        let opts = '';
+        if(p === 'LGU+') opts = `
+          <label class="radio"><input type="radio" name="fprov_IDX" value="LGU+"><span>LG유플러스</span></label>
+          <label class="radio"><input type="radio" name="fprov_IDX" value="LG_MVNO"><span>LG알뜰폰</span></label>
+        `;
+        else if(p === 'SKT') opts = `
+          <label class="radio"><input type="radio" name="fprov_IDX" value="SKT"><span>SKT</span></label>
+          <label class="radio"><input type="radio" name="fprov_IDX" value="SK_MVNO"><span>SK알뜰폰</span></label>
+        `;
+        else if(p === 'KT') opts = `
+          <label class="radio"><input type="radio" name="fprov_IDX" value="KT"><span>KT</span></label>
+          <label class="radio"><input type="radio" name="fprov_IDX" value="KT_MVNO"><span>KT알뜰폰</span></label>
+        `;
+        
+        $('#qbody').innerHTML = `
+          <h2>가족 회선 정보를 입력해주세요</h2>
+          <div id="famList"></div>
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="btn secondary" id="addFamBtn">+ 가족 추가</button>
+          </div>
+          <div class="tip">💡 최대 10명까지 추가 가능합니다</div>
+        `;
+        
+        window.addFamMember = function() {
+          const container = $('#famList');
+          const count = container.querySelectorAll('.famMember').length;
+          if(count >= 10) return;
+          const idx = count;
+          const div = document.createElement('div');
+          div.className = 'famMember';
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong>가족 ${idx+1}</strong>
+              ${idx > 0 ? `<button type="button" class="btn ghost delFamBtn" style="padding:4px 8px;font-size:12px">삭제</button>` : ''}
+            </div>
+            ${opts.replace(/IDX/g, idx)}
+            <div class="hr"></div>
+            <label class="radio"><input type="radio" name="famt_unknown_${idx}" value="UNKNOWN"><span>월요금 모르겠어요</span></label>
+            <div class="item">
+              <label>월요금 직접 입력(원)</label>
+              <input type="number" class="famt" min="0" step="1000" placeholder="예: 45000"/>
+            </div>
+          `;
+          container.appendChild(div);
+          // 삭제 버튼 이벤트 - 이벤트 위임 사용
+          const delBtn = div.querySelector('.delFamBtn');
+          if(delBtn) {
+            delBtn.onclick = function() {
+              this.closest('.famMember').remove();
+            };
+          }
+        };
+        
+        // 최초 1개 추가
+        window.addFamMember();
+        $('#addFamBtn').onclick = window.addFamMember;
+      },
+      read() {
+        if(state.inputs.family_choice !== 'HAVE') return {ok:true};
+        const rows = [...document.querySelectorAll('.famMember')];
+        state.inputs.family_members = rows.map((r, idx) => {
+          const prov = (r.querySelector(`input[name^="fprov_"]:checked`)||{}).value || '';
+          const unk = (r.querySelector(`input[name^="famt_unknown_"]:checked`)||{}).value === 'UNKNOWN';
+          const amt = unk ? 'UNKNOWN' : (Number(r.querySelector('.famt')?.value || '') || null);
+          if(prov && (unk || amt)) {
+            if(unk) {
+              state.assumed.push(`가족 ${idx+1} (${prov}) 요금: ${assumedBy(prov).toLocaleString()}원으로 가정`);
+            }
+            return {mobile_provider:prov, monthly_amount:amt};
+          }
+          return null;
+        }).filter(x => x);
+        return {ok:true};
+      }
+    },
+    {
+      id: 'skt_tenure',
+      render() {
+        if(state.inputs.internet_provider !== 'SKT') return {skip:true};
+        const sktMobileCount = [state.inputs.mobile_provider_self]
+          .concat((state.inputs.family_members || []).map(m => m.mobile_provider))
+          .filter(p => p === 'SKT').length;
+        if(sktMobileCount < 2) return {skip:true};
+        $('#qbody').innerHTML = `
+          <h2>SKT 서비스 <b>총 가입연수</b>를 선택해주세요</h2>
+          <label class="radio"><input type="radio" name="tenure" value="<10"><span>10년 미만</span></label>
+          <label class="radio"><input type="radio" name="tenure" value="10-19"><span>10년 이상 ~ 20년 미만</span></label>
+          <label class="radio"><input type="radio" name="tenure" value="20-29"><span>20년 이상 ~ 30년 미만</span></label>
+          <label class="radio"><input type="radio" name="tenure" value=">=30"><span>30년 이상</span></label>
+          <label class="radio"><input type="radio" name="tenure" value="UNKNOWN"><span>잘 모르겠어요</span></label>
+          <div class="tip">💡 온가족할인 적용에 필요합니다</div>
+        `;
+      },
+      read() {
+        if(state.inputs.internet_provider !== 'SKT') return {ok:true};
+        const sktMobileCount = [state.inputs.mobile_provider_self]
+          .concat((state.inputs.family_members || []).map(m => m.mobile_provider))
+          .filter(p => p === 'SKT').length;
+        if(sktMobileCount < 2) return {ok:true};
+        const v = (document.querySelector('input[name="tenure"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'선택해주세요.'};
+        if(v === 'UNKNOWN') {
+          state.inputs.skt_tenure = '<10';
+          state.assumed.push('SKT 총 가입연수: 10년 미만으로 가정');
+        } else {
+          state.inputs.skt_tenure = v;
+        }
+        return {ok:true};
+      }
+    },
+    {
+      id: 'other_internet_lines',
+      render() {
+        const p = state.inputs.internet_provider;
+        const provLabel = (p==='LGU+'?'LG유플러스':(p==='SKT'?'SK브로드밴드':'KT'));
+        $('#qbody').innerHTML = `
+          <h2>다른 주소에 고객님이나 가족 이름으로 가입된 <b>${provLabel} 인터넷</b>이 있나요?</h2>
+          <label class="radio"><input type="radio" name="ex" value="NONE"><span>없어요</span></label>
+          <label class="radio"><input type="radio" name="ex" value="HAVE"><span>있어요</span></label>
+          <div class="tip">💡 부모님 집, 자녀 자취방 등도 포함 가능합니다</div>
+        `;
+      },
+      read() {
+        const v = (document.querySelector('input[name="ex"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'추가 인터넷 회선 여부를 선택해주세요.'};
+        state.inputs.extra_choice = v;
+        if(v === 'NONE') state.inputs.other_internet_lines = [];
+        return {ok:true};
+      }
+    },
+    {
+      id: 'other_lines_detail',
+      render() {
+        if(state.inputs.extra_choice !== 'HAVE') return {skip:true};
+        $('#qbody').innerHTML = `
+          <h2>추가 인터넷 회선의 <b>속도</b>를 선택해주세요</h2>
+          <div id="lineList"></div>
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="btn secondary" onclick="window.addExtraLine()">+ 회선 추가</button>
+          </div>
+          <div class="tip">💡 최대 2개까지 추가 가능합니다</div>
+        `;
+        window.addExtraLine = function() {
+          const container = document.querySelector('#lineList');
+          const count = container.querySelectorAll('.extraLine').length;
+          if(count >= 2) return;
+          const idx = count;
+          const div = document.createElement('div');
+          div.className = 'item extraLine';
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong>추가 인터넷 ${idx+1}</strong>
+              ${idx > 0 ? `<button type="button" class="btn ghost" onclick="this.closest('.extraLine').remove()" style="padding:4px 8px;font-size:12px">삭제</button>` : ''}
+            </div>
+            <label class="radio"><input type="radio" name="extra_speed_${idx}" value="100M" checked><span>100M</span></label>
+            <label class="radio"><input type="radio" name="extra_speed_${idx}" value="500M"><span>500M</span></label>
+            <label class="radio"><input type="radio" name="extra_speed_${idx}" value="1G"><span>1G (기가)</span></label>
+            <label class="radio"><input type="radio" name="extra_speed_${idx}" value="UNKNOWN"><span>잘 모르겠어요</span></label>
+          `;
+          container.appendChild(div);
+        };
+        window.addExtraLine();
+      },
+      read() {
+        if(state.inputs.extra_choice !== 'HAVE') return {ok:true};
+        const rows = [...document.querySelectorAll('.extraLine')];
+        state.inputs.other_internet_lines = rows.map(r => {
+          const v = (r.querySelector('input[type="radio"]:checked')||{}).value || '100M';
+          return {speed: v === 'UNKNOWN' ? '100M' : v};
+        });
+        return {ok:true};
+      }
+    },
+    {
+      id: 'benefit',
+      render() {
+        $('#qbody').innerHTML = `
+          <h2>가입하실 때 <b>혜택</b>은 얼마나 받으셨나요?</h2>
+          <label class="radio"><input type="radio" name="benefit" value="UNKNOWN"><span>기억 안나요</span></label>
+          <label class="radio"><input type="radio" name="benefit" value="NONE"><span>못받았어요</span></label>
+          <label class="radio"><input type="radio" name="benefit" value="CUSTOM"><span>금액 직접 입력</span></label>
+          <div id="benefitInputDiv" class="hide" style="margin-top:12px">
+            <input type="number" id="benefitAmount" placeholder="받으신 총 혜택 금액 (만원)" min="0" max="999">
+            <div class="tip" style="margin-top:8px">💡 현금, 상품권, 기프티콘 등 모든 혜택의 총합을 입력해주세요</div>
+          </div>
+        `;
+        // 직접 입력 선택 시 입력창 표시
+        document.querySelectorAll('input[name="benefit"]').forEach(radio => {
+          radio.onchange = function() {
+            const div = $('#benefitInputDiv');
+            if(this.value === 'CUSTOM') {
+              div.classList.remove('hide');
+            } else {
+              div.classList.add('hide');
+            }
+          };
+        });
+      },
+      read() {
+        const v = (document.querySelector('input[name="benefit"]:checked')||{}).value;
+        if(!v) return {ok:false,msg:'혜택 정보를 선택해주세요.'};
+        
+        if(v === 'CUSTOM') {
+          const amount = $('#benefitAmount').value;
+          if(!amount || amount < 0) {
+            return {ok:false,msg:'혜택 금액을 입력해주세요.'};
+          }
+          state.inputs.benefit_received = parseInt(amount);
+        } else if(v === 'NONE') {
+          state.inputs.benefit_received = 0;
+        } else {
+          state.inputs.benefit_received = 'UNKNOWN';
+        }
+        return {ok:true};
+      }
+    }
+  ];
 }
-function calc_Together(I){
-  if(I.internet_provider!=='LGU+') return null;
-  if(!['500M','1G'].includes(I.internet_speed)) return null;
-  const net=TOGETHER_NET;
-  const mobiles=[];
-  const selfAmt = (I.mobile_amount_self==='UNKNOWN'||I.mobile_amount_self==null)?0:I.mobile_amount_self;
-  if(I.mobile_provider_self==='LGU+' && selfAmt>=85000) mobiles.push(true);
-  for(const m of (I.family_members||[])){
-    const amt=(m.monthly_amount==='UNKNOWN'||m.monthly_amount==null)?0:m.monthly_amount;
-    if(m.mobile_provider==='LGU+' && amt>=85000) mobiles.push(true);
+
+// 시뮬레이션 함수들
+function simulateAll(input) {
+  const programs = [];
+  if(input.internet_provider === 'LGU+') {
+    const lg = simLG(input);
+    if(lg.best) programs.push(lg.best);
+    if(lg.alternatives) programs.push(...lg.alternatives);
+  } else if(input.internet_provider === 'SKT') {
+    const skt = simSKT(input);
+    if(skt.best) programs.push(skt.best);
+    if(skt.alternatives) programs.push(...skt.alternatives);
+  } else if(input.internet_provider === 'KT') {
+    const kt = simKT(input);
+    if(kt.best) programs.push(kt.best);
+    if(kt.alternatives) programs.push(...kt.alternatives);
   }
-  const n=Math.min(mobiles.length,4);
-  const per=TOGETHER_PERLINE[Math.max(1,n)];
-  const mobile=per*n;
-  const extraCount=Math.min((I.other_internet_lines||[]).length,4);
-  const extra=11000*extraCount;
-  return { program:'LGU+::투게더 결합', breakdown:{net:net,mobile:mobile,extra:extra}, total: net+mobile+extra };
-}
-function calc_WiredFamily(I){
-  if(I.internet_provider!=='LGU+') return null;
-  const cnt=(I.other_internet_lines||[]).length;
-  if(cnt<1) return null;
-  const net=5500, extra=5500*cnt;
-  return { program:'LGU+::인터넷 가족끼리 모여', breakdown:{net:net,mobile:0,extra:extra}, total: net+extra };
-}
-function simulateAll(I){
-  const rs=[]; const r1=calc_EasyFamily(I); if(r1) rs.push(r1);
-  const r2=calc_Together(I); if(r2) rs.push(r2);
-  const r3=calc_WiredFamily(I); if(r3) rs.push(r3);
-  if(!rs.length) return {best:null,alternatives:[]};
-  rs.sort((a,b)=>b.total-a.total);
-  return {best:rs[0],alternatives:rs.slice(1)};
+  return rankResults(programs);
 }
 
-/* ===== 미리보기/결과 ===== */
-function conservativeInputs(){
-  const I=JSON.parse(JSON.stringify(state.inputs));
-  if(I.internet_speed==='UNKNOWN'||!I.internet_speed) I.internet_speed='100M';
-  if(I.mobile_provider_self==='UNKNOWN') I.mobile_provider_self='NON';
-  // mobile_amount_self 'UNKNOWN' → 참쉬움 A구간/투게더 미적격 로직 상 그대로 처리됨(0취급)
-  return I;
-}
-function renderPreview(){
-  const I=conservativeInputs();
-  const out=simulateAll(I);
-  // 기준 요금제
-  let baseLine='';
-  if(['100M','500M','1G'].includes(I.internet_speed)){
-    const plan=pickBasePlan(I.internet_speed, state.inputs.bundle||resolveBundle(state.inputs.bundle_tv||'NO', state.inputs.bundle_phone||'NO'));
-    baseLine=`현재 기준 요금제: <b>${plan.name}</b> (${won(plan.price)})`;
+function simLG(I) {
+  const out = [];
+  
+  // 참 쉬운 가족결합 - 1개부터 적용, 등급 기준 수정, LG알뜰폰 추가할인
+  if(['100M','500M','1G'].includes(I.internet_speed)) {
+    const netDiscount = LG_EASY_NET[I.internet_speed] || 0;
+    const mobileLines = [];
+    let lgMvnoCount = 0;  // LG 알뜰폰 카운트
+    
+    const collect = (prov, amt) => {
+      if(prov === 'LGU+') { // LG알뜰폰 제외
+        mobileLines.push({
+          provider: 'LGU+',
+          amount: (amt === 'UNKNOWN' ? assumedBy(prov) : amt)
+        });
+      } else if(prov === 'LG_MVNO') {
+        lgMvnoCount++;  // LG 알뜰폰 카운트
+      }
+    };
+    
+    if(I.mobile_provider_self) collect(I.mobile_provider_self, I.mobile_amount_self);
+    (I.family_members || []).forEach(m => collect(m.mobile_provider, m.monthly_amount));
+    const count = mobileLines.length;
+    
+    if(count >= 1 && count <= 4) {
+      const totalMobile = mobileLines.reduce((sum, line) => sum + line.amount, 0);
+      let tier = 'A';
+      if(totalMobile >= 88000) tier = 'C';  // 수정된 기준
+      else if(totalMobile >= 69000) tier = 'B';  // 수정된 기준
+      const mobDiscount = (LG_EASY_MOB[I.internet_speed] || {})[count]?.[tier] || 0;
+      
+      // LG 알뜰폰 추가 할인 계산 (회선당 440원)
+      const mvnoExtraPerLine = lgMvnoCount * 440;
+      const totalMobileDiscount = mobDiscount + (mvnoExtraPerLine * count);
+      
+      if(netDiscount + totalMobileDiscount > 0) {
+        out.push({
+          program: 'LGU+::참 쉬운 가족결합',
+          meta: {provider:'LGU+', requires_mobile_min:1, mobile_max:4, discount_basis:'fixed'},
+          breakdown: {net:netDiscount, mobile:totalMobileDiscount, extra:0},
+          mobile_lines: mobileLines.map(line => ({
+            ...line, 
+            discount: mobDiscount / count + mvnoExtraPerLine  // 기본할인/회선수 + 알뜰폰추가할인
+          })),
+          total: netDiscount + totalMobileDiscount
+        });
+      }
+    }
   }
-  $('#preview').innerHTML = out.best
-    ? `<div>현재 예상 합계(보수): <b>${won(out.best.total)}</b>/월</div><div class="hr"></div><div class="muted">${baseLine}</div>`
-    : `<div class="muted">가능한 결합 후보 없음</div><div class="hr"></div><div class="muted">${baseLine}</div>`;
-}
-function renderResults(){
-  const I=state.inputs;
-  const out=simulateAll(I);
-  const result=$('#result');
-  if(!out.best){ result.innerHTML=`<div class="muted">조건에 맞는 LGU+ 결합 프로그램이 없습니다.</div>`; return; }
-  const plan=pickBasePlan(I.internet_speed, I.bundle);
-  const confBadge=state.infer.confidence?`<span class="badge ${state.infer.confidence==='확실'?'ok':(state.infer.confidence==='추정'?'warn':'bad')}">${state.infer.confidence}</span>`:'';
-  const header=`
-    <div class="item" style="border:1px solid #2c6fed">
-      【<b>${plan.name}</b>을 기준으로 계산했어요. (월요금 <b>${won(plan.price)}</b>)】 
-      <span class="badge">${I.internet_speed}</span> ${confBadge}
-    </div>
-    <div class="hr"></div>`;
-  const block=(r,best=false)=>`
-    <div class="item ${best?'best':''}">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <div><strong>${r.program}</strong></div>
-        <div><span class="pill">예상 총 할인</span> <b>${won(r.total)}/월</b></div>
-      </div>
-      <div class="row" style="margin-top:6px">
-        <div class="pill">인터넷(메인): ${won(r.breakdown.net)}</div>
-        <div class="pill">모바일: ${won(r.breakdown.mobile)}</div>
-        <div class="pill">추가 인터넷: ${won(r.breakdown.extra)}</div>
-      </div>
-    </div>`;
-  result.innerHTML = header + `
-    <div><b>가장 유리한 결합</b></div>
-    ${block(out.best,true)}
-    ${out.alternatives.length?`<div class="hr"></div><div class="muted">다른 선택지</div>${out.alternatives.map(a=>block(a)).join('')}`:''}`;
-}
-
-/* ===== flow ===== */
-function renderStep(){
-  const st=steps[state.step];
-  if(!st){ // 끝 → Page3로
-    showPage3(); return;
+  
+  // 투게더 결합 - TV 필수 제거, 85,000원 이상, 회선당 할인
+  if(['100M','500M','1G'].includes(I.internet_speed)) {
+    const netDiscount = LG_TOGETHER_NET[I.internet_speed] || 0;
+    const mobileLines = [];
+    const collect = (prov, amt) => {
+      if(prov === 'LGU+') { // LG_MVNO 제외
+        const amount = (amt === 'UNKNOWN' ? assumedBy(prov) : amt);
+        if(amount >= 85000) {  // 85,000원 이상만
+          mobileLines.push({
+            provider: prov,
+            amount: amount
+          });
+        }
+      }
+    };
+    if(I.mobile_provider_self) collect(I.mobile_provider_self, I.mobile_amount_self);
+    (I.family_members || []).forEach(m => collect(m.mobile_provider, m.monthly_amount));
+    
+    const count = Math.min(mobileLines.length, 4);
+    if(count >= 2) {  // 2개 이상 필요
+      const perLine = LG_TOGETHER_PER[count] || 0;
+      const mobDiscount = perLine * count;  // 회선당 할인
+      if(netDiscount + mobDiscount > 0) {
+        out.push({
+          program: 'LGU+::투게더 결합',
+          meta: {provider:'LGU+', requires_mobile_min:2, mobile_max:4, discount_basis:'fixed'},
+          breakdown: {net:netDiscount, mobile:mobDiscount, extra:0},
+          mobile_lines: mobileLines.slice(0, count).map(line => ({...line, discount:perLine})),
+          total: netDiscount + mobDiscount
+        });
+      }
+    }
   }
-  const r=st.render(); if(r&&r.skip){ state.step++; renderStep(); return; }
-  renderPreview();
-}
-function next(){
-  const st=steps[state.step];
-  if(!st){ showPage3(); return; }
-  const res=st.read();
-  if(res && res.ok===false){ alert(res.msg||'값을 확인해주세요.'); return; }
-  if(res && res.jump){ return; }
-  state.step++; renderStep();
-}
-function resetAll(){
-  state.step=0;
-  state.inputs={internet_provider:null,internet_speed:null,bundle_tv:null,bundle_phone:null,bundle:null,
-    mobile_provider_self:null,mobile_amount_self:null,family_choice:null,family_members:[],extra_choice:null,other_internet_lines:[]};
-  state.infer={price_candidates:[],picked_price:null,confidence:null};
-  showPage2();
-  renderStep();
-}
-function showPage2(){ $('#page2').classList.remove('hide'); $('#page3').classList.add('hide'); }
-function showPage3(msg){
-  $('#page2').classList.add('hide'); $('#page3').classList.remove('hide');
-  if(msg){ $('#result').innerHTML=`<div class="muted">${msg}</div>`; return; }
-  renderResults();
+  
+  // LG 인터넷 추가회선 할인 (신규)
+  if(I.other_internet_lines && I.other_internet_lines.length >= 1) {
+    // 메인 회선 5,500원 + 첫 번째 추가 회선 5,500원
+    const netDiscount = LG_EXTRA_NET;  // 메인 회선 할인
+    const extraDiscount = LG_EXTRA_NET;  // 첫 번째 추가 회선 할인
+    
+    out.push({
+      program: 'LGU+::인터넷 추가회선 할인',
+      meta: {provider:'LGU+', discount_basis:'fixed'},
+      breakdown: {net:netDiscount, mobile:0, extra:extraDiscount},
+      mobile_lines: [],
+      total: netDiscount + extraDiscount
+    });
+  }
+  
+  return rankResults(out);
 }
 
-/* ===== events ===== */
-$('#nextBtn').onclick=next;
-$('#resetBtn').onclick=resetAll;
-$('#backBtn').onclick=()=>{ showPage2(); };
+function simSKT(I) {
+  const out = [];
+  
+  // 요즘가족결합 - SKT 모바일 회선이 있을 때만 적용
+  if(['100M','500M','1G'].includes(I.internet_speed)) {
+    const mobileLines = [];
+    const collect = (prov, amt) => {
+      if(prov === 'SKT') {  // SK_MVNO 제외
+        mobileLines.push({
+          provider: 'SKT',
+          amount: (amt === 'UNKNOWN' ? assumedBy(prov) : amt)
+        });
+      }
+    };
+    if(I.mobile_provider_self) collect(I.mobile_provider_self, I.mobile_amount_self);
+    (I.family_members || []).forEach(m => collect(m.mobile_provider, m.monthly_amount));
+    
+    if(mobileLines.length >= 1) {
+      const netDiscount = SK_YOUNG_NET[I.internet_speed] || 0;
+      const extraSpeeds = (I.other_internet_lines || []).map(l => l.speed === 'UNKNOWN' ? '100M' : l.speed);
+      const extraDiscount = extraSpeeds.length > 0 ? (SK_YOUNG_EXTRA[extraSpeeds[0]] || 0) : 0;
+      
+      const count = Math.min(mobileLines.length, 5);
+      let perLine = 0;
+      const perMap = SK_YOUNG_PER[I.internet_speed] || {};
+      
+      if(count === 1) perLine = perMap['1'] || 0;
+      else if(count === 2) perLine = perMap['2'] || 0;
+      else if(count === 3) perLine = perMap['3'] || perMap['3-5'] || 0;
+      else if(count === 4) perLine = perMap['4'] || perMap['3-5'] || 0;
+      else if(count === 5) perLine = perMap['5'] || perMap['3-5'] || 0;
+      
+      const mobDiscount = perLine * count;
+      
+      if(netDiscount + mobDiscount + extraDiscount > 0) {
+        out.push({
+          program: 'SKT::요즘가족결합',
+          meta: {provider:'SKT', requires_mobile_min:1, mobile_max:5, discount_basis:'fixed'},
+          breakdown: {net:netDiscount, mobile:mobDiscount, extra:extraDiscount},
+          mobile_lines: mobileLines.slice(0, count).map(line => ({...line, discount:perLine})),
+          total: netDiscount + mobDiscount + extraDiscount
+        });
+      }
+    }
+  }
+  
+  // 패밀리결합
+  const extraSpeeds = (I.other_internet_lines || []).map(l => l.speed === 'UNKNOWN' ? '100M' : l.speed);
+  if(extraSpeeds.length >= 1) {
+    const disc = SK_FAMILY_EXTRA[extraSpeeds[0]] || 0;
+    if(disc > 0) {
+      out.push({
+        program: 'SKT::패밀리결합',
+        meta: {provider:'SKT', discount_basis:'fixed'},
+        breakdown: {net:0, mobile:0, extra:disc},
+        mobile_lines: [],
+        total: disc
+      });
+    }
+  }
+  
+  // 온가족할인 - 추가회선 할인 포함
+  const tenure = I.skt_tenure || '<10';
+  if(['100M','500M','1G'].includes(I.internet_speed) && SK_ON_INT_PCT[tenure]) {
+    const basePlan = pickBasePlan('SKT', I.internet_speed, I.bundle);
+    const intPct = SK_ON_INT_PCT[tenure] || 0;
+    const mobPct = SK_ON_MOB_PCT[tenure] || 0;
+    const netKRW = basePlan ? Math.floor(basePlan.price * intPct / 100) : 0;
+    
+    const sktLines = [];
+    const collect = (prov, amt) => {
+      if(prov === 'SKT') {
+        const amount = (amt === 'UNKNOWN' ? assumedBy(prov) : amt);
+        sktLines.push({provider:'SKT', amount});
+      }
+    };
+    if(I.mobile_provider_self) collect(I.mobile_provider_self, I.mobile_amount_self);
+    (I.family_members || []).forEach(m => collect(m.mobile_provider, m.monthly_amount));
+    
+    // 추가 인터넷 회선 할인 계산
+    let extraKRW = 0;
+    if(I.other_internet_lines && I.other_internet_lines.length > 0) {
+      const extraSpeed = I.other_internet_lines[0].speed === 'UNKNOWN' ? '100M' : I.other_internet_lines[0].speed;
+      const extraBasePlan = EXTRA_BASE_PLANS['SKT'][extraSpeed];
+      if(extraBasePlan) {
+        extraKRW = Math.floor(extraBasePlan.price * intPct / 100);
+      }
+    }
+    
+    if(sktLines.length >= 2) {
+      const mobKRW = mobPct > 0 ? sktLines.reduce((sum, l) => sum + Math.floor(l.amount * mobPct / 100), 0) : 0;
+      
+      if(netKRW + mobKRW + extraKRW > 0) {
+        out.push({
+          program: 'SKT::온가족할인',
+          meta: {provider:'SKT', requires_mobile_min:2, requires_tenure_min:10, discount_basis:'percentage'},
+          breakdown: {net:netKRW, mobile:mobKRW, extra:extraKRW},
+          mobile_lines: sktLines.map(line => ({
+            ...line,
+            discount: Math.floor(line.amount * mobPct / 100)
+          })),
+          total: netKRW + mobKRW + extraKRW
+        });
+      }
+    }
+  }
+  
+  // SKT 알뜰결합
+  const hasMvno = I.mobile_provider_self === 'SK_MVNO' || 
+                   (I.family_members || []).some(m => m.mobile_provider === 'SK_MVNO');
+  if(hasMvno && ['100M','500M','1G'].includes(I.internet_speed)) {
+    const tv = tvIncluded(I.bundle) ? 'true' : 'false';
+    const netDiscount = (SK_MVNO_BY[I.internet_speed] || {})[tv] || 0;
+    if(netDiscount > 0) {
+      out.push({
+        program: 'SKT::알뜰한 결합',
+        meta: {provider:'SKT', mvno_required:true},
+        breakdown: {net:netDiscount, mobile:0, extra:0},
+        mobile_lines: [],
+        total: netDiscount
+      });
+    }
+  }
+  
+  return rankResults(out);
+}
 
-/* init */
-renderStep();
+function simKT(I) {
+  const out = [];
+  
+  // 1. KT 패밀리 결합 - 추가 인터넷 회선 할인
+  const extraSpeeds = (I.other_internet_lines || []).map(l => l.speed === 'UNKNOWN' ? '100M' : l.speed);
+  if(extraSpeeds.length >= 1) {
+    let extraDiscount = 0;
+    const maxCount = Math.min(extraSpeeds.length, 2);  // 최대 2개
+    for(let i = 0; i < maxCount; i++) {
+      extraDiscount += KT_FAMILY_EXTRA[extraSpeeds[i]] || 0;
+    }
+    if(extraDiscount > 0) {
+      out.push({
+        program: 'KT::패밀리 결합',
+        meta: {provider:'KT', discount_basis:'fixed'},
+        breakdown: {net:0, mobile:0, extra:extraDiscount},
+        mobile_lines: [],
+        total: extraDiscount
+      });
+    }
+  }
+  
+  // 2. KT 총액 결합할인
+  if(['100M','500M','1G'].includes(I.internet_speed)) {
+    const ktLines = [];
+    const collect = (prov, amt) => {
+      if(prov === 'KT') {  // KT_MVNO 제외
+        const amount = (amt === 'UNKNOWN' ? assumedBy(prov) : amt);
+        ktLines.push({provider:'KT', amount});
+      }
+    };
+    if(I.mobile_provider_self) collect(I.mobile_provider_self, I.mobile_amount_self);
+    (I.family_members || []).forEach(m => collect(m.mobile_provider, m.monthly_amount));
+    
+    if(ktLines.length >= 1) {
+      const totalAmount = ktLines.reduce((sum, l) => sum + l.amount, 0);
+      
+      // 인터넷 할인 계산
+      const intTable = KT_TOTAL_INT[I.internet_speed] || [];
+      const intRule = intTable.find(r => totalAmount >= r.min && totalAmount <= r.max);
+      const netDiscount = intRule ? intRule.discount : 0;
+      
+      // 모바일 할인 계산 (총액)
+      const mobTable = KT_TOTAL_MOB[I.internet_speed] || [];
+      const mobRule = mobTable.find(r => totalAmount >= r.min && totalAmount <= r.max);
+      const mobDiscountTotal = mobRule ? mobRule.discount : 0;
+      
+      // 모바일 할인을 각 회선에 비례 배분
+      const mobileLines = ktLines.map(line => ({
+        ...line,
+        discount: Math.floor(mobDiscountTotal * (line.amount / totalAmount))
+      }));
+      
+      if(netDiscount + mobDiscountTotal > 0) {
+        out.push({
+          program: 'KT::총액 결합할인',
+          meta: {provider:'KT', requires_mobile_min:1, mobile_max:10, discount_basis:'total'},
+          breakdown: {net:netDiscount, mobile:mobDiscountTotal, extra:0},
+          mobile_lines: mobileLines,
+          total: netDiscount + mobDiscountTotal
+        });
+      }
+    }
+  }
+  
+  // 3. KT 정액 결합할인
+  if(['100M','500M','1G'].includes(I.internet_speed)) {
+    const ktLines = [];
+    const collect = (prov, amt) => {
+      if(prov === 'KT') {  // KT_MVNO 제외
+        const amount = (amt === 'UNKNOWN' ? assumedBy(prov) : amt);
+        ktLines.push({provider:'KT', amount});
+      }
+    };
+    if(I.mobile_provider_self) collect(I.mobile_provider_self, I.mobile_amount_self);
+    (I.family_members || []).forEach(m => collect(m.mobile_provider, m.monthly_amount));
+    
+    if(ktLines.length >= 1) {
+      const netDiscount = 5500;  // 고정 5,500원
+      
+      // 각 회선별 할인 계산
+      let mobDiscountTotal = 0;
+      const mobileLines = ktLines.map(line => {
+        const rule = KT_FIXED_PER.find(r => line.amount >= r.min && line.amount <= r.max);
+        const discount = rule ? rule.discount : 0;
+        mobDiscountTotal += discount;
+        return {...line, discount};
+      });
+      
+      if(netDiscount + mobDiscountTotal > 0) {
+        out.push({
+          program: 'KT::정액 결합할인',
+          meta: {provider:'KT', requires_mobile_min:1, discount_basis:'fixed'},
+          breakdown: {net:netDiscount, mobile:mobDiscountTotal, extra:0},
+          mobile_lines: mobileLines,
+          total: netDiscount + mobDiscountTotal
+        });
+      }
+    }
+  }
+  
+  // 4. KT 프리미엄 싱글결합
+  if(['100M','500M','1G'].includes(I.internet_speed)) {
+    const ktLines = [];
+    const collect = (prov, amt) => {
+      if(prov === 'KT') {  // KT_MVNO 제외
+        const amount = (amt === 'UNKNOWN' ? assumedBy(prov) : amt);
+        if(amount >= 77000) {  // 77,000원 이상만
+          ktLines.push({provider:'KT', amount});
+        }
+      }
+    };
+    if(I.mobile_provider_self) collect(I.mobile_provider_self, I.mobile_amount_self);
+    (I.family_members || []).forEach(m => collect(m.mobile_provider, m.monthly_amount));
+    
+    if(ktLines.length === 1) {  // 정확히 1개만
+      const netDiscount = KT_PREMIUM_INT[I.internet_speed] || 0;
+      const pct = KT_PREMIUM_PCT[I.internet_speed] || 0;
+      const mobDiscount = Math.floor(ktLines[0].amount * pct / 100);
+      
+      if(netDiscount + mobDiscount > 0) {
+        out.push({
+          program: 'KT::프리미엄 싱글결합',
+          meta: {provider:'KT', requires_mobile_min:1, mobile_max:1, discount_basis:'mixed'},
+          breakdown: {net:netDiscount, mobile:mobDiscount, extra:0},
+          mobile_lines: [{...ktLines[0], discount:mobDiscount}],
+          total: netDiscount + mobDiscount
+        });
+      }
+    }
+  }
+  
+  // 5. KT 알뜰폰 결합 (신규)
+  const hasMvno = I.mobile_provider_self === 'KT_MVNO' || 
+                   (I.family_members || []).some(m => m.mobile_provider === 'KT_MVNO');
+  if(hasMvno && ['100M','500M','1G'].includes(I.internet_speed)) {
+    const netDiscount = KT_MVNO_NET[I.internet_speed] || 0;
+    if(netDiscount > 0) {
+      out.push({
+        program: 'KT::알뜰폰 결합',
+        meta: {provider:'KT', mvno_required:true, discount_basis:'fixed'},
+        breakdown: {net:netDiscount, mobile:0, extra:0},
+        mobile_lines: [],
+        total: netDiscount
+      });
+    }
+  }
+  
+  // 6. KT 프리미엄 가족 결합 (신규)
+  if(['100M','500M','1G'].includes(I.internet_speed)) {
+    const ktLines = [];
+    const collect = (prov, amt) => {
+      if(prov === 'KT') {  // KT_MVNO 제외
+        const amount = (amt === 'UNKNOWN' ? assumedBy(prov) : amt);
+        ktLines.push({provider:'KT', amount});
+      }
+    };
+    if(I.mobile_provider_self) collect(I.mobile_provider_self, I.mobile_amount_self);
+    (I.family_members || []).forEach(m => collect(m.mobile_provider, m.monthly_amount));
+    
+    // 77,000원 이상 회선 분리
+    const premiumLines = ktLines.filter(l => l.amount >= 77000);
+    const normalLines = ktLines.filter(l => l.amount < 77000);
+    
+    if(premiumLines.length >= 2) {  // 77,000원 이상 2개 이상 필요
+      const netDiscount = 5500;  // 고정 5,500원
+      
+      // 프리미엄 회선 할인 (25%)
+      let premiumMobDiscount = 0;
+      const premiumLinesWithDiscount = premiumLines.map(line => {
+        const discount = Math.floor(line.amount * 0.25);
+        premiumMobDiscount += discount;
+        return {...line, discount};
+      });
+      
+      // 일반 회선 할인 (총액결합 방식)
+      let normalMobDiscount = 0;
+      let normalLinesWithDiscount = [];
+      if(normalLines.length > 0) {
+        const normalTotal = normalLines.reduce((sum, l) => sum + l.amount, 0);
+        const mobTable = KT_TOTAL_MOB[I.internet_speed] || [];
+        const mobRule = mobTable.find(r => normalTotal >= r.min && normalTotal <= r.max);
+        const normalDiscountTotal = mobRule ? mobRule.discount : 0;
+        
+        // 비례 배분
+        normalLinesWithDiscount = normalLines.map(line => {
+          const discount = Math.floor(normalDiscountTotal * (line.amount / normalTotal));
+          normalMobDiscount += discount;
+          return {...line, discount};
+        });
+      }
+      
+      const totalMobDiscount = premiumMobDiscount + normalMobDiscount;
+      const allMobileLines = [...premiumLinesWithDiscount, ...normalLinesWithDiscount];
+      
+      if(netDiscount + totalMobDiscount > 0) {
+        out.push({
+          program: 'KT::프리미엄 가족 결합',
+          meta: {provider:'KT', requires_mobile_min:2, discount_basis:'mixed'},
+          breakdown: {net:netDiscount, mobile:totalMobDiscount, extra:0},
+          mobile_lines: allMobileLines,
+          total: netDiscount + totalMobDiscount
+        });
+      }
+    }
+  }
+  
+  return rankResults(out);
+}
+
+function rankResults(programs) {
+  if(!programs || programs.length === 0) return {best:null, alternatives:[]};
+  programs.sort((a, b) => (b.total || 0) - (a.total || 0));
+  return {best: programs[0], alternatives: programs.slice(1, 4)};
+}
+
+// 렌더링 - skipCount 버그 수정
+function render() {
+  try {
+    if(!steps || !Array.isArray(steps) || steps.length === 0) {
+      steps = getSteps();
+    }
+    
+    // 스킵 처리를 위한 안전장치
+    let skipCount = 0;  // skipCount 초기화 추가
+    const maxSkips = 20;
+    
+    // 현재 스텝부터 렌더링할 스텝을 찾기
+    while(state.step < steps.length && skipCount < maxSkips) {
+      const currentStep = steps[state.step];
+      if(!currentStep) {
+        showResult();
+        return;
+      }
+      
+      const renderResult = currentStep.render();
+      if(renderResult && renderResult.skip) {
+        state.step++;
+        skipCount++;
+        continue;
+      }
+      
+      // 스킵하지 않는 스텝을 찾음 - 렌더링 성공
+      break;
+    }
+    
+    // 모든 스텝을 완료했거나 문제가 생긴 경우
+    if(state.step >= steps.length) {
+      showResult();
+      return;
+    }
+    
+    if(skipCount >= maxSkips) {
+      showError('오류가 발생했습니다. 새로고침 해주세요.');
+      return;
+    }
+  } catch(e) {
+    console.error('Render error:', e);
+    showError('렌더링 오류가 발생했습니다.');
+  }
+}
+
+function showResult() {
+  try {
+    $('#wizard').classList.add('hide');
+    $('#result').classList.remove('hide');
+    const I = state.inputs;
+    const input = {
+      internet_provider: I.internet_provider,
+      internet_speed: I.internet_speed,
+      bundle: I.bundle,
+      bundle_tv: I.bundle_tv,
+      bundle_phone: I.bundle_phone,
+      other_internet_lines: (I.other_internet_lines || []).map(l => ({
+        speed: (l.speed === 'UNKNOWN' ? '100M' : l.speed)
+      })),
+      mobile_provider_self: I.mobile_provider_self,
+      mobile_amount_self: I.mobile_amount_self,
+      family_members: I.family_members || [],
+      skt_tenure: I.skt_tenure,
+      benefit_received: I.benefit_received
+    };
+    const result = simulateAll(input);
+    const basePlan = pickBasePlan(I.internet_provider, I.internet_speed, I.bundle);
+    const basePrice = basePlan ? basePlan.price : 0;
+    if(basePlan) {
+      $('#basePlanName').textContent = basePlan.name;
+      $('#basePlanDesc').textContent = `요금제를 사용하고 계실 것 같네요.`;
+    } else {
+      const bundleText = I.bundle === 'INTERNET_TV_PHONE' ? '인터넷+TV+전화' :
+                        I.bundle === 'INTERNET_TV' ? '인터넷+TV' :
+                        I.bundle === 'INTERNET_PHONE' ? '인터넷+전화' : '인터넷';
+      $('#basePlanName').textContent = `${I.internet_provider} ${I.internet_speed} ${bundleText}`;
+      $('#basePlanDesc').textContent = `기준 요금제 정보`;
+    }
+    let discount = 0;
+    let bestProgram = null;
+    if(result && result.best) {
+      discount = result.best.total || 0;
+      bestProgram = result.best;
+    }
+    const finalPrice = basePrice - discount;
+    $('#priceOriginal').textContent = won(basePrice);
+    $('#priceDiscount').textContent = won(discount);
+    $('#priceFinal').textContent = won(finalPrice);
+    if(state.assumed.length > 0) {
+      const assumedHtml = '<div class="muted small" style="margin-top:8px">' + 
+                          state.assumed.map(a => `※ ${a}`).join('<br>') + '</div>';
+      $('#basePlanDesc').insertAdjacentHTML('afterend', assumedHtml);
+    }
+    if(bestProgram) {
+      $('#bestProgram').classList.remove('hide');
+      $('#bestProgram').innerHTML = `
+        <div style="font-weight:600;margin-bottom:8px">💰 최적 할인: <span id="bestProgramName">${bestProgram.program}</span></div>
+        <div id="bestBreakdown" style="font-size:13px;color:var(--muted)"></div>
+      `;
+      const breakdown = bestProgram.breakdown || {};
+      const details = [];
+      if(breakdown.net > 0) details.push(`인터넷 할인: ${won(breakdown.net)}`);
+      if(breakdown.mobile > 0) details.push(`모바일 할인: ${won(breakdown.mobile)}`);
+      if(breakdown.extra > 0) details.push(`추가회선 할인: ${won(breakdown.extra)}`);
+      $('#bestBreakdown').innerHTML = details.join(' / ');
+      state._lastBreakdown = breakdown;
+      state._lastProgram = bestProgram;
+      state._lastMobileLines = bestProgram.mobile_lines || [];
+    }
+    if(result && result.alternatives && result.alternatives.length > 0) {
+      $('#alternatives').classList.remove('hide');
+      const altHtml = result.alternatives.map(alt => {
+        const altDiscount = alt.total || 0;
+        const altFinal = basePrice - altDiscount;
+        return `
+          <div style="padding:8px;background:#0e141d;border:1px solid #2a3650;border-radius:8px;margin-bottom:6px;font-size:13px">
+            <div style="display:flex;justify-content:space-between">
+              <span>${alt.program}</span>
+              <span style="color:var(--success)">할인 ${won(altDiscount)}</span>
+            </div>
+            <div style="color:var(--muted);font-size:12px;margin-top:4px">
+              최종 요금: ${won(altFinal)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      $('#altList').innerHTML = altHtml;
+    } else {
+      $('#alternatives').classList.add('hide');
+    }
+    
+    // 제휴카드 할인 정보 표시
+    const affiliateCardDiv = $('#affiliateCard');
+    const affiliateContent = $('#affiliateContent');
+    if(affiliateCardDiv && affiliateContent && I.internet_provider) {
+      const cardInfo = AFFILIATE_CARDS[I.internet_provider];
+      if(cardInfo) {
+        let cardHtml = '<div class="affiliate-box">';
+        cardHtml += `<div class="affiliate-title">${cardInfo.name}`;
+        if(cardInfo.subtitle) {
+          cardHtml += ` ${cardInfo.subtitle}`;
+        }
+        cardHtml += '</div>';
+        cardHtml += '<div class="affiliate-subtitle">전월 실적별 월요금 할인</div>';
+        
+        cardInfo.benefits.forEach(benefit => {
+          cardHtml += `
+            <div class="affiliate-benefit">
+              <span class="affiliate-requirement">${benefit.requirement}</span>
+              <span class="affiliate-discount">${won(benefit.discount)} 할인</span>
+            </div>
+          `;
+        });
+        
+        cardHtml += '</div>';
+        cardHtml += '<div class="tip" style="margin-top:12px;font-size:12px">';
+        cardHtml += '💡 제휴카드 할인은 결합할인과 중복 적용 가능합니다';
+        cardHtml += '</div>';
+        
+        affiliateContent.innerHTML = cardHtml;
+        affiliateCardDiv.classList.remove('hide');
+      }
+    }
+    
+    // 혜택 진단 카드 표시
+    const benefitCardDiv = $('#benefitCard');
+    const benefitContent = $('#benefitContent');
+    if(benefitCardDiv && benefitContent && basePlan) {
+      const userBenefit = I.benefit_received;
+      const baseBenefit = parseBenefitAmount(basePlan.base_benefit);
+      const extraBenefit = parseBenefitAmount(basePlan.extra_benefit);
+      const totalRentreeBenefit = baseBenefit + extraBenefit;
+      
+      let signalHtml = '';
+      let detailHtml = '<div class="benefit-detail">';
+      
+      // 신호등과 메시지 결정
+      if(userBenefit === 'UNKNOWN') {
+        // ⚪ 기억 안남
+        signalHtml = `
+          <div class="benefit-signal gray">
+            <span>⚪</span>
+            <span>가입할 때 ${totalRentreeBenefit}만원 혜택을 받았어야 해요</span>
+          </div>
+        `;
+        detailHtml += `
+          <div class="benefit-row">
+            <span class="benefit-label">가입시 받으신 혜택</span>
+            <span class="benefit-value">기억 안남</span>
+          </div>
+        `;
+      } else if(userBenefit === 0) {
+        // 🔴 못받았어요
+        signalHtml = `
+          <div class="benefit-signal red">
+            <span>🔴</span>
+            <span>받아야 할 혜택을 놓치셨을 수 있어요</span>
+          </div>
+        `;
+        detailHtml += `
+          <div class="benefit-row">
+            <span class="benefit-label">가입시 받으신 혜택</span>
+            <span class="benefit-value">못받음</span>
+          </div>
+        `;
+      } else if(userBenefit < totalRentreeBenefit) {
+        // 🟡 조금 아쉽네요
+        signalHtml = `
+          <div class="benefit-signal yellow">
+            <span>🟡</span>
+            <span>받은 혜택이 조금 아쉽네요</span>
+          </div>
+        `;
+        detailHtml += `
+          <div class="benefit-row">
+            <span class="benefit-label">가입시 받으신 혜택</span>
+            <span class="benefit-value">${userBenefit}만원</span>
+          </div>
+        `;
+      } else {
+        // 🟢 잘 챙기셨어요
+        signalHtml = `
+          <div class="benefit-signal green">
+            <span>🟢</span>
+            <span>혜택을 잘 챙기셨어요</span>
+          </div>
+        `;
+        detailHtml += `
+          <div class="benefit-row">
+            <span class="benefit-label">가입시 받으신 혜택</span>
+            <span class="benefit-value">${userBenefit}만원</span>
+          </div>
+        `;
+      }
+      
+      // 렌트리 혜택 정보
+      detailHtml += `
+        <div class="benefit-section">
+          <div class="benefit-section-title">지금 렌트리에서 가입하면 받을 수 있는 혜택</div>
+          <div class="benefit-row">
+            <span class="benefit-label">기본 혜택</span>
+            <span class="benefit-value">${basePlan.base_benefit}</span>
+          </div>
+          <div class="benefit-row">
+            <span class="benefit-label">렌트리 단독 추가 혜택</span>
+            <span class="benefit-value">${basePlan.extra_benefit}</span>
+          </div>
+          <div class="benefit-row" style="border-top:1px solid rgba(40,71,122,0.5);padding-top:12px;margin-top:8px">
+            <span class="benefit-label" style="font-weight:600;color:#7fb3ff">총 혜택</span>
+            <span class="benefit-value" style="font-size:16px;color:var(--success);font-weight:600">${totalRentreeBenefit}만원</span>
+          </div>
+        </div>
+      `;
+      
+      detailHtml += '</div>';
+      
+      benefitContent.innerHTML = signalHtml + detailHtml;
+      benefitCardDiv.classList.remove('hide');
+    }
+  } catch(e) {
+    showError('결과 계산 오류: ' + e.message);
+  }
+}
+
+function showError(msg) {
+  const errorEl = $('#error');
+  if(errorEl) {
+    errorEl.textContent = msg;
+    errorEl.classList.add('show');
+    setTimeout(() => {errorEl.classList.remove('show');}, 5000);
+  }
+}
+
+function resetAll() {
+  state = createInitialState();
+  steps = getSteps();
+  const wizard = $('#wizard');
+  const result = $('#result');
+  const affiliateCard = $('#affiliateCard');
+  const benefitCard = $('#benefitCard');
+  if(wizard) wizard.classList.remove('hide');
+  if(result) result.classList.add('hide');
+  if(affiliateCard) affiliateCard.classList.add('hide');
+  if(benefitCard) benefitCard.classList.add('hide');
+  render();
+}
+
+// 이벤트 핸들러
+function setupEventHandlers() {
+  const nextBtn = $('#nextBtn');
+  if(nextBtn) {
+    nextBtn.onclick = function() {
+      try {
+        const step = steps[state.step];
+        if(!step) return;
+        const result = step.read();
+        if(!result.ok) {
+          showError(result.msg || '입력을 확인해주세요.');
+          return;
+        }
+        state.step++;
+        render();
+      } catch(e) {
+        showError('진행 오류: ' + e.message);
+      }
+    };
+  }
+  const resetBtn = $('#resetBtn');
+  if(resetBtn) resetBtn.onclick = resetAll;
+  const prevBtn = $('#prevBtn');
+  if(prevBtn) {
+    prevBtn.onclick = function() {
+      state.step = Math.max(0, state.step - 1);
+      $('#wizard').classList.remove('hide');
+      $('#result').classList.add('hide');
+      render();
+    };
+  }
+  const nextResultBtn = $('#nextResultBtn');
+  if(nextResultBtn) {
+    nextResultBtn.onclick = function() {
+      alert('다음 단계는 준비 중입니다.');
+    };
+  }
+  const summaryBtn = $('#summaryBtn');
+  if(summaryBtn) {
+    summaryBtn.onclick = function() {
+      const modal = $('#summaryModal');
+      const content = $('#summaryContent');
+      const I = state.inputs;
+      const lines = [];
+      lines.push(`<strong>인터넷</strong>`);
+      lines.push(`- 통신사: ${I.internet_provider}`);
+      lines.push(`- 속도: ${I.internet_speed}`);
+      lines.push(`- TV: ${I.bundle_tv === 'YES' ? '있음' : '없음'}`);
+      lines.push(`- 집전화: ${I.bundle_phone === 'YES' ? '있음' : '없음'}`);
+      lines.push(`<br><strong>모바일</strong>`);
+      
+      // 휴대폰 없음을 명시적으로 처리
+      if(I.mobile_provider_self === null) {
+        lines.push(`- 본인: 휴대폰 없음`);
+      } else {
+        lines.push(`- 본인: ${I.mobile_provider_self}`);
+        lines.push(`  요금: ${I.mobile_amount_self === 'UNKNOWN' ? '모름' : won(I.mobile_amount_self)}`);
+      }
+      
+      if(I.family_members && I.family_members.length > 0) {
+        lines.push(`- 가족 회선: ${I.family_members.length}개`);
+        I.family_members.forEach((m, i) => {
+          lines.push(`  ${i+1}. ${m.mobile_provider} / ${m.monthly_amount === 'UNKNOWN' ? '모름' : won(m.monthly_amount)}`);
+        });
+      }
+      if(I.skt_tenure) {
+        lines.push(`<br><strong>SKT 총 가입연수</strong>: ${I.skt_tenure}`);
+      }
+      if(I.other_internet_lines && I.other_internet_lines.length > 0) {
+        lines.push(`<br><strong>추가 인터넷</strong>: ${I.other_internet_lines.length}개`);
+        I.other_internet_lines.forEach((l, i) => {
+          lines.push(`  ${i+1}. ${l.speed}`);
+        });
+      }
+      if(state.assumed.length > 0) {
+        lines.push(`<br><strong>가정 사항</strong>`);
+        state.assumed.forEach(a => lines.push(`- ${a}`));
+      }
+      content.innerHTML = lines.join('\n');
+      modal.classList.remove('hide');
+    };
+  }
+  const detailBtn = $('#detailBtn');
+  if(detailBtn) {
+    detailBtn.onclick = function() {
+      const modal = $('#detailModal');
+      const content = $('#detailContent');
+      if(!state._lastProgram) {
+        content.innerHTML = '할인 내역이 없습니다.';
+        modal.classList.remove('hide');
+        return;
+      }
+      const prog = state._lastProgram;
+      const breakdown = prog.breakdown || {};
+      let html = `<h3 style="font-size:15px;margin-bottom:12px">${prog.program}</h3>`;
+      html += `<table style="width:100%;font-size:13px">`;
+      if(breakdown.net > 0) {
+        html += `<tr><td style="padding:6px">인터넷 할인</td><td style="text-align:right;padding:6px">${won(breakdown.net)}</td></tr>`;
+      }
+      if(breakdown.mobile > 0) {
+        html += `<tr><td style="padding:6px">모바일 할인</td><td style="text-align:right;padding:6px">${won(breakdown.mobile)}</td></tr>`;
+      }
+      if(breakdown.extra > 0) {
+        html += `<tr><td style="padding:6px">추가회선 할인</td><td style="text-align:right;padding:6px">${won(breakdown.extra)}</td></tr>`;
+      }
+      html += `<tr style="border-top:1px solid var(--line);font-weight:600">`;
+      html += `<td style="padding:6px">총 할인액</td><td style="text-align:right;padding:6px;color:var(--success)">${won(prog.total)}</td></tr>`;
+      html += `</table>`;
+      const mobileLines = state._lastMobileLines || prog.mobile_lines || [];
+      if(mobileLines.length > 0) {
+        const linesWithDiscount = mobileLines.filter(line => line.discount > 0);
+        if(linesWithDiscount.length > 0) {
+          html += `<div class="hr"></div>`;
+          html += `<div style="font-size:12px;color:var(--muted)">`;
+          html += `<strong>모바일 회선별 할인:</strong><br>`;
+          linesWithDiscount.forEach((line, i) => {
+            const amt = line.amount === 'UNKNOWN' ? '(가정값)' : won(line.amount);
+            html += `· 회선 ${i+1} (${line.provider} ${amt}): ${won(line.discount)} 할인<br>`;
+          });
+          html += `</div>`;
+        }
+      }
+      content.innerHTML = html;
+      modal.classList.remove('hide');
+    };
+  }
+}
+
+// 초기화
+function init() {
+  if(document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+    return;
+  }
+  setupEventHandlers();
+  resetAll();
+}
+
+init();
+
+})();
 </script>
 </body>
 </html>
