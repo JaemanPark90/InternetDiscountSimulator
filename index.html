@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>B Seg. 결합할인 진단 v3.5.0 — LGU+ / SKT / KT</title>
+<title>B Seg. 결합할인 진단 v3.5.5 — LGU+ / SKT / KT</title>
 <style>
 :root{
   --bg:#0b0f14;
@@ -292,6 +292,70 @@ input[type="number"]:focus{
   margin-left:6px;
 }
 
+.fold-box{
+  background:#0e141d;
+  border:1px solid #293445;
+  border-radius:10px;
+  margin:8px 0;
+  overflow:hidden;
+}
+.fold-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px;
+  cursor:pointer;
+  transition:background 0.2s;
+}
+.fold-header:hover{
+  background:rgba(44,111,237,0.05);
+}
+.fold-title{
+  font-size:14px;
+  font-weight:500;
+  color:var(--fg);
+}
+.fold-amount{
+  font-size:16px;
+  font-weight:600;
+  color:var(--success);
+}
+.fold-icon{
+  font-size:12px;
+  color:var(--muted);
+  margin-left:8px;
+  transition:transform 0.3s;
+}
+.fold-icon.open{
+  transform:rotate(90deg);
+}
+.fold-content{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.3s ease;
+}
+.fold-content.open{
+  max-height:2000px;
+}
+.fold-inner{
+  padding:0 14px 14px 14px;
+  border-top:1px solid #1c2532;
+}
+.fold-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 0;
+  font-size:13px;
+}
+.fold-label{
+  color:var(--muted);
+}
+.fold-value{
+  color:var(--fg);
+  font-weight:500;
+}
+
 .tooltip{
   position:relative;
   display:inline-block;
@@ -325,7 +389,7 @@ input[type="number"]:focus{
 </head>
 <body>
 <div class="wrap">
-<h1>📊 B Seg. 결합할인 진단 <span class="badge">v3.5.0</span></h1>
+<h1>📊 B Seg. 결합할인 진단 <span class="badge">v3.5.4</span></h1>
 
 <div id="wizard" class="card">
   <div id="qbody">
@@ -346,31 +410,10 @@ input[type="number"]:focus{
     </div>
     <div style="font-size:13px;color:var(--muted);margin-top:4px" id="basePlanDesc"></div>
   </div>
-  <div class="result-box">
-    <div class="result-row">
-      <span class="result-label">정가</span>
-      <span class="result-value" id="priceOriginal">-</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">할인액</span>
-      <span class="result-value" style="color:var(--accent)" id="priceDiscount">-</span>
-    </div>
-    <div class="hr"></div>
-    <div class="result-row">
-      <span class="result-label" style="font-weight:600">최종 예상 요금</span>
-      <span class="result-value highlight" id="priceFinal">-</span>
-    </div>
-  </div>
-  <div id="bestProgram" class="result-box hide" style="background:#102237;border-color:#28477a"></div>
+  <div id="bestProgram" style="margin-top:16px"></div>
   <div id="alternatives" class="hide" style="margin-top:16px">
     <h3 style="font-size:14px;margin-bottom:8px">다른 할인 옵션</h3>
     <div id="altList"></div>
-  </div>
-  <div class="row" style="margin-top:16px">
-    <button id="resetBtn" class="btn ghost">🔄 처음부터</button>
-    <button id="summaryBtn" class="btn secondary">📋 입력 요약</button>
-    <button id="detailBtn" class="btn secondary">🔍 상세 내역</button>
-    <button id="nextResultBtn" class="btn primary">💬 상담 받기</button>
   </div>
 </div>
 
@@ -384,6 +427,14 @@ input[type="number"]:focus{
   <div id="benefitContent"></div>
 </div>
 
+<div id="actionButtons" class="hide" style="margin-top:20px">
+  <div class="row">
+    <button id="resetBtn" class="btn ghost">🔄 처음부터</button>
+    <button id="summaryBtn" class="btn secondary">📋 입력 요약</button>
+    <button id="nextResultBtn" class="btn primary">💬 상담 받기</button>
+  </div>
+</div>
+
 <div id="error"></div>
 
 <div id="summaryModal" class="modal hide">
@@ -392,15 +443,6 @@ input[type="number"]:focus{
     <h3>📋 입력 요약</h3>
     <div class="hr"></div>
     <div id="summaryContent" style="white-space:pre-line;line-height:1.6"></div>
-  </div>
-</div>
-
-<div id="detailModal" class="modal hide">
-  <div class="modal-content">
-    <span class="modal-close" onclick="this.closest('.modal').classList.add('hide')">&times;</span>
-    <h3>🔍 할인 상세 내역</h3>
-    <div class="hr"></div>
-    <div id="detailContent"></div>
   </div>
 </div>
 
@@ -416,63 +458,69 @@ const tvIncluded = bundle => bundle === 'INTERNET_TV' || bundle === 'INTERNET_TV
 // 요금제 정보
 const BASE_PLANS = {
   'LGU+': {
-    '100M': {
-      name:'U+ 라이트 100M', 
-      price:33000,
-      base_benefit: '현금 지원금 10만원 + 상품권 5만원',
-      extra_benefit: '현금 지원금 5만원'
+    'INTERNET': {
+      '100M': {name:'광랜안심 100', price:22000, base_benefit:'현금 20만원', extra_benefit:'추가 혜택 7만원'},
+      '500M': {name:'기가슬림안심 500', price:33000, base_benefit:'현금 23만원', extra_benefit:'추가 혜택 17만원'},
+      '1G': {name:'기가안심 1000', price:38500, base_benefit:'현금 23만원', extra_benefit:'추가 혜택 11만원'}
     },
-    '500M': {
-      name:'U+ 프리미엄 500M', 
-      price:44000,
-      base_benefit: '현금 지원금 15만원 + 상품권 10만원',
-      extra_benefit: '현금 지원금 10만원'
+    'INTERNET_PHONE': {
+      '100M': {name:'광랜안심 100 + 인터넷전화(모뎀설치식)', price:25300, base_benefit:'현금 20만원', extra_benefit:'추가 혜택 7만원'},
+      '500M': {name:'기가슬림안심 500 + 인터넷전화(모뎀설치식)', price:36300, base_benefit:'현금 23만원', extra_benefit:'추가 혜택 17만원'},
+      '1G': {name:'기가안심 1000 + 인터넷전화(모뎀설치식)', price:41800, base_benefit:'현금 23만원', extra_benefit:'추가 혜택 11만원'}
     },
-    '1G': {
-      name:'U+ 기가 1G', 
-      price:55000,
-      base_benefit: '현금 지원금 20만원 + 상품권 15만원',
-      extra_benefit: '현금 지원금 15만원'
+    'INTERNET_TV': {
+      '100M': {name:'광랜안심 100 + 실속형 219채널', price:39600, base_benefit:'현금 40만원', extra_benefit:'추가 혜택 13만원'},
+      '500M': {name:'기가슬림안심 500 + 실속형 219채널', price:45100, base_benefit:'현금 47만원', extra_benefit:'추가 혜택 17만원'},
+      '1G': {name:'기가안심 1000 + 실속형 219채널', price:50600, base_benefit:'현금 47만원', extra_benefit:'추가 혜택 14만원'}
+    },
+    'INTERNET_TV_PHONE': {
+      '100M': {name:'광랜안심 100 + 실속형 219채널 + 인터넷전화 (모뎀 설치식)', price:42900, base_benefit:'현금 40만원', extra_benefit:'추가 혜택 13만원'},
+      '500M': {name:'기가슬림안심 500 + 실속형 219채널 + 인터넷전화 (모뎀 설치식)', price:48400, base_benefit:'현금 47만원', extra_benefit:'추가 혜택 17만원'},
+      '1G': {name:'기가안심 1000 + 실속형 219채널 + 인터넷전화 (모뎀 설치식)', price:53900, base_benefit:'현금 47만원', extra_benefit:'추가 혜택 14만원'}
     }
   },
   'SKT': {
-    '100M': {
-      name:'B 라이트 100M', 
-      price:35200,
-      base_benefit: '현금 지원금 10만원 + 상품권 5만원',
-      extra_benefit: '현금 지원금 5만원'
+    'INTERNET': {
+      '100M': {name:'광랜 100', price:22000, base_benefit:'현금 11만원', extra_benefit:'추가 혜택 15만원'},
+      '500M': {name:'기가라이트 500', price:33000, base_benefit:'현금 17만원', extra_benefit:'추가 혜택 22만원'},
+      '1G': {name:'기가 1000', price:38500, base_benefit:'현금 17만원', extra_benefit:'추가 혜택 11만원'}
     },
-    '500M': {
-      name:'B 프리미엄 500M', 
-      price:41800,
-      base_benefit: '현금 지원금 15만원 + 상품권 10만원',
-      extra_benefit: '현금 지원금 10만원'
+    'INTERNET_PHONE': {
+      '100M': {name:'광랜 100+일반전화', price:22000, base_benefit:'현금 11만원', extra_benefit:'추가 혜택 7만원'},
+      '500M': {name:'기가라이트 500+일반전화', price:31900, base_benefit:'현금 17만원', extra_benefit:'추가 혜택 13만원'},
+      '1G': {name:'기가 1000+일반전화', price:37400, base_benefit:'현금 17만원', extra_benefit:'추가 혜택 11만원'}
     },
-    '1G': {
-      name:'B 기가 1G', 
-      price:52800,
-      base_benefit: '현금 지원금 20만원 + 상품권 15만원',
-      extra_benefit: '현금 지원금 15만원'
+    'INTERNET_TV': {
+      '100M': {name:'광랜 100 + 이코노미 183채널', price:34100, base_benefit:'현금 43만원', extra_benefit:'추가 혜택 11만원'},
+      '500M': {name:'기가라이트 500 + 이코노미 183채널', price:41800, base_benefit:'현금 48만원', extra_benefit:'추가 혜택 16만원'},
+      '1G': {name:'기가 1000 + 이코노미 183채널', price:47300, base_benefit:'현금 48만원', extra_benefit:'추가 혜택 11만원'}
+    },
+    'INTERNET_TV_PHONE': {
+      '100M': {name:'광랜 100+이코노미 183채널+일반전화', price:35200, base_benefit:'현금 43만원', extra_benefit:'추가 혜택 11만원'},
+      '500M': {name:'기가라이트 500+이코노미 183채널+일반전화', price:42900, base_benefit:'현금 48만원', extra_benefit:'추가 혜택 16만원'},
+      '1G': {name:'기가 1000+이코노미 183채널+일반전화', price:48400, base_benefit:'현금 48만원', extra_benefit:'추가 혜택 11만원'}
     }
   },
   'KT': {
-    '100M': {
-      name:'슬림 100M', 
-      price:30250,
-      base_benefit: '현금 지원금 10만원 + 상품권 5만원',
-      extra_benefit: '현금 지원금 5만원'
+    'INTERNET': {
+      '100M': {name:'슬림 100', price:22000, base_benefit:'현금지원금 5만원+상품권 4만원', extra_benefit:'추가 혜택 9만원'},
+      '500M': {name:'베이직 500', price:33000, base_benefit:'현금지원금 10만원+상품권 4만원', extra_benefit:'추가 혜택 13만원'},
+      '1G': {name:'에센스 1000', price:38500, base_benefit:'현금지원금 9만원+상품권 5만원', extra_benefit:'추가 혜택 13만원'}
     },
-    '500M': {
-      name:'에센스 500M', 
-      price:38500,
-      base_benefit: '현금 지원금 15만원 + 상품권 10만원',
-      extra_benefit: '현금 지원금 10만원'
+    'INTERNET_PHONE': {
+      '100M': {name:'슬림 100 + 집전화 3000', price:28050, base_benefit:'현금지원금 5만원+상품권 6만원', extra_benefit:'추가 혜택 9만원'},
+      '500M': {name:'베이직 500 + 집전화 3000', price:36850, base_benefit:'현금지원금 10만원+상품권 6만원', extra_benefit:'추가 혜택 13만원'},
+      '1G': {name:'에센스 1000 + 집전화 3000', price:42350, base_benefit:'현금지원금 9만원+상품권 7만원', extra_benefit:'추가 혜택 13만원'}
     },
-    '1G': {
-      name:'프리미엄 1G', 
-      price:49500,
-      base_benefit: '현금 지원금 20만원 + 상품권 15만원',
-      extra_benefit: '현금 지원금 15만원'
+    'INTERNET_TV': {
+      '100M': {name:'슬림 100 + 베이직 236채널', price:37400, base_benefit:'현금지원금 31만원+상품권 6만원', extra_benefit:'추가 혜택 13만원'},
+      '500M': {name:'베이직 500 + 베이직 236채널', price:42900, base_benefit:'현금지원금 39만원+상품권 6만원', extra_benefit:'추가 혜택 13만원'},
+      '1G': {name:'에센스 1000 + 베이직 236채널', price:48400, base_benefit:'현금지원금 36만원+상품권 9만원', extra_benefit:'추가 혜택 13만원'}
+    },
+    'INTERNET_TV_PHONE': {
+      '100M': {name:'슬림 100 + 베이직 236채널 + 집전화 3000', price:43450, base_benefit:'현금지원금 31만원+상품권 8만원', extra_benefit:'추가 혜택 13만원'},
+      '500M': {name:'베이직 500 + 베이직 236채널 + 집전화 3000', price:48950, base_benefit:'현금지원금 39만원+상품권 8만원', extra_benefit:'추가 혜택 15만원'},
+      '1G': {name:'에센스 1000 + 베이직 236채널 + 집전화 3000', price:54450, base_benefit:'현금지원금 36만원+상품권 11만원', extra_benefit:'추가 혜택 13만원'}
     }
   }
 };
@@ -480,9 +528,9 @@ const BASE_PLANS = {
 // 추가 회선 기준 요금
 const EXTRA_BASE_PLANS = {
   'SKT': {
-    '100M': {name:'B 라이트 100M', price:35200},
-    '500M': {name:'B 프리미엄 500M', price:41800},
-    '1G': {name:'B 기가 1G', price:52800}
+    '100M': {name:'광랜 100', price:22000},
+    '500M': {name:'기가라이트 500', price:33000},
+    '1G': {name:'기가 1000', price:38500}
   }
 };
 
@@ -520,21 +568,16 @@ function pickBasePlan(provider, speed, bundle) {
   if(!provider || !speed || speed === 'UNKNOWN') return null;
   const plans = BASE_PLANS[provider];
   if(!plans) return null;
-  const plan = plans[speed];
+  const bundlePlans = plans[bundle];
+  if(!bundlePlans) return null;
+  const plan = bundlePlans[speed];
   if(!plan) return null;
   
-  const priceMap = {
-    'INTERNET': plan.price,
-    'INTERNET_TV': Math.floor(plan.price * 1.15),
-    'INTERNET_PHONE': Math.floor(plan.price * 1.05),
-    'INTERNET_TV_PHONE': Math.floor(plan.price * 1.2)
-  };
-  
   return {
-    name: plan.name + (bundle === 'INTERNET_TV_PHONE' ? ' + TV + 전화' :
-                       bundle === 'INTERNET_TV' ? ' + TV' :
-                       bundle === 'INTERNET_PHONE' ? ' + 전화' : ''),
-    price: priceMap[bundle] || plan.price
+    name: plan.name,
+    price: plan.price,
+    base_benefit: plan.base_benefit,
+    extra_benefit: plan.extra_benefit
   };
 }
 
@@ -989,15 +1032,20 @@ function getSteps() {
         const rows = [...document.querySelectorAll('.famMember')];
         state.inputs.family_members = rows.map((r, idx) => {
           const prov = (r.querySelector(`input[name^="fprov_"]:checked`)||{}).value || '';
+          if(!prov) return null;
+          
           const unk = (r.querySelector(`input[name^="famt_unknown_"]:checked`)||{}).value === 'UNKNOWN';
-          const amt = unk ? 'UNKNOWN' : (Number(r.querySelector('.famt')?.value || '') || null);
-          if(prov && (unk || amt)) {
-            if(unk) {
-              state.assumed.push(`가족 ${idx+1} (${prov}) 요금: ${assumedBy(prov).toLocaleString()}원으로 가정`);
-            }
-            return {mobile_provider:prov, monthly_amount:amt};
+          let amt = unk ? 'UNKNOWN' : (Number(r.querySelector('.famt')?.value || '') || null);
+          
+          // 통신사는 선택했지만 요금 정보가 없으면 UNKNOWN으로 처리
+          if(!unk && !amt) {
+            amt = 'UNKNOWN';
+            state.assumed.push(`가족 ${idx+1} (${prov}) 요금: ${assumedBy(prov).toLocaleString()}원으로 가정`);
+          } else if(unk) {
+            state.assumed.push(`가족 ${idx+1} (${prov}) 요금: ${assumedBy(prov).toLocaleString()}원으로 가정`);
           }
-          return null;
+          
+          return {mobile_provider:prov, monthly_amount:amt};
         }).filter(x => x);
         return {ok:true};
       }
@@ -1362,7 +1410,7 @@ function simSKT(I) {
       if(netKRW + mobKRW + extraKRW > 0) {
         out.push({
           program: 'SKT::온가족할인',
-          meta: {provider:'SKT', requires_mobile_min:2, requires_tenure_min:10, discount_basis:'percentage'},
+          meta: {provider:'SKT', requires_mobile_min:2, discount_basis:'percentage'},
           breakdown: {net:netKRW, mobile:mobKRW, extra:extraKRW},
           mobile_lines: sktLines.map(line => ({
             ...line,
@@ -1561,33 +1609,39 @@ function simKT(I) {
     if(premiumLines.length >= 2) {  // 77,000원 이상 2개 이상 필요
       const netDiscount = 5500;  // 고정 5,500원
       
-      // 프리미엄 회선 할인 (25%)
+      // 1. 프리미엄 회선 중 N-1개만 25% 할인
+      const premiumWithDiscount = premiumLines.slice(0, premiumLines.length - 1);
+      const premiumWithoutDiscount = premiumLines.slice(premiumLines.length - 1);
+      
       let premiumMobDiscount = 0;
-      const premiumLinesWithDiscount = premiumLines.map(line => {
+      const premiumDiscountedLines = premiumWithDiscount.map(line => {
         const discount = Math.floor(line.amount * 0.25);
         premiumMobDiscount += discount;
         return {...line, discount};
       });
       
-      // 일반 회선 할인 (총액결합 방식)
-      let normalMobDiscount = 0;
-      let normalLinesWithDiscount = [];
-      if(normalLines.length > 0) {
-        const normalTotal = normalLines.reduce((sum, l) => sum + l.amount, 0);
+      // 2. 나머지 회선 = 프리미엄 1개 + 일반 전체
+      const remainingLines = [...premiumWithoutDiscount, ...normalLines];
+      
+      // 3. 나머지 총액으로 총액결합 방식 할인
+      let remainingMobDiscount = 0;
+      let remainingLinesWithDiscount = [];
+      if(remainingLines.length > 0) {
+        const remainingTotal = remainingLines.reduce((sum, l) => sum + l.amount, 0);
         const mobTable = KT_TOTAL_MOB[I.internet_speed] || [];
-        const mobRule = mobTable.find(r => normalTotal >= r.min && normalTotal <= r.max);
-        const normalDiscountTotal = mobRule ? mobRule.discount : 0;
+        const mobRule = mobTable.find(r => remainingTotal >= r.min && remainingTotal <= r.max);
+        const remainingDiscountTotal = mobRule ? mobRule.discount : 0;
         
-        // 비례 배분
-        normalLinesWithDiscount = normalLines.map(line => {
-          const discount = Math.floor(normalDiscountTotal * (line.amount / normalTotal));
-          normalMobDiscount += discount;
+        // 4. 나머지 회선들에게 비례 배분
+        remainingLinesWithDiscount = remainingLines.map(line => {
+          const discount = Math.floor(remainingDiscountTotal * (line.amount / remainingTotal));
+          remainingMobDiscount += discount;
           return {...line, discount};
         });
       }
       
-      const totalMobDiscount = premiumMobDiscount + normalMobDiscount;
-      const allMobileLines = [...premiumLinesWithDiscount, ...normalLinesWithDiscount];
+      const totalMobDiscount = premiumMobDiscount + remainingMobDiscount;
+      const allMobileLines = [...premiumDiscountedLines, ...remainingLinesWithDiscount];
       
       if(netDiscount + totalMobDiscount > 0) {
         out.push({
@@ -1660,6 +1714,8 @@ function showResult() {
   try {
     $('#wizard').classList.add('hide');
     $('#result').classList.remove('hide');
+    $('#actionButtons').classList.remove('hide');
+    
     const I = state.inputs;
     const input = {
       internet_provider: I.internet_provider,
@@ -1676,9 +1732,12 @@ function showResult() {
       skt_tenure: I.skt_tenure,
       benefit_received: I.benefit_received
     };
+    
     const result = simulateAll(input);
     const basePlan = pickBasePlan(I.internet_provider, I.internet_speed, I.bundle);
     const basePrice = basePlan ? basePlan.price : 0;
+    
+    // 1. 현재 요금제 박스
     if(basePlan) {
       $('#basePlanName').textContent = basePlan.name;
       $('#basePlanDesc').textContent = `요금제를 사용하고 계실 것 같네요.`;
@@ -1689,50 +1748,171 @@ function showResult() {
       $('#basePlanName').textContent = `${I.internet_provider} ${I.internet_speed} ${bundleText}`;
       $('#basePlanDesc').textContent = `기준 요금제 정보`;
     }
-    let discount = 0;
-    let bestProgram = null;
-    if(result && result.best) {
-      discount = result.best.total || 0;
-      bestProgram = result.best;
+    
+    // 정가 표시 추가 (요금제명 옆에)
+    const basePlanNameEl = $('#basePlanName');
+    if(basePlanNameEl) {
+      basePlanNameEl.innerHTML = basePlanNameEl.textContent + ` <span style="color:var(--muted);font-size:14px;font-weight:400;margin-left:8px">${won(basePrice)}</span>`;
     }
-    const finalPrice = basePrice - discount;
-    $('#priceOriginal').textContent = won(basePrice);
-    $('#priceDiscount').textContent = won(discount);
-    $('#priceFinal').textContent = won(finalPrice);
+    
     if(state.assumed.length > 0) {
       const assumedHtml = '<div class="muted small" style="margin-top:8px">' + 
                           state.assumed.map(a => `※ ${a}`).join('<br>') + '</div>';
       $('#basePlanDesc').insertAdjacentHTML('afterend', assumedHtml);
     }
-    if(bestProgram) {
-      $('#bestProgram').classList.remove('hide');
-      $('#bestProgram').innerHTML = `
-        <div style="font-weight:600;margin-bottom:8px">💰 최적 할인: <span id="bestProgramName">${bestProgram.program}</span></div>
-        <div id="bestBreakdown" style="font-size:13px;color:var(--muted)"></div>
-      `;
-      const breakdown = bestProgram.breakdown || {};
-      const details = [];
-      if(breakdown.net > 0) details.push(`인터넷 할인: ${won(breakdown.net)}`);
-      if(breakdown.mobile > 0) details.push(`모바일 할인: ${won(breakdown.mobile)}`);
-      if(breakdown.extra > 0) details.push(`추가회선 할인: ${won(breakdown.extra)}`);
-      $('#bestBreakdown').innerHTML = details.join(' / ');
-      state._lastBreakdown = breakdown;
+    
+    // 2. 결합할인 진단결과 (폴딩 구조)
+    let bestProgram = null;
+    if(result && result.best) {
+      bestProgram = result.best;
       state._lastProgram = bestProgram;
       state._lastMobileLines = bestProgram.mobile_lines || [];
+      
+      const breakdown = bestProgram.breakdown || {};
+      const totalDiscount = bestProgram.total || 0;
+      let bestHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="font-size:16px;font-weight:600;margin:0">💰 최적 할인: ${bestProgram.program}</h3>
+          <span style="font-size:18px;font-weight:600;color:var(--success)">${won(totalDiscount)}</span>
+        </div>
+      `;
+      
+      // 2-1. 인터넷 메인회선 할인 (breakdown.net > 0일 때만)
+      if(breakdown.net > 0) {
+        const netFinalPrice = basePrice - breakdown.net;
+        bestHtml += `
+          <div class="fold-box" id="fold-net">
+            <div class="fold-header" onclick="toggleFold('fold-net')">
+              <div>
+                <span class="fold-title">인터넷 메인회선 할인</span>
+                <span class="fold-icon">▶</span>
+              </div>
+              <span class="fold-amount">${won(breakdown.net)} 할인 가능</span>
+            </div>
+            <div class="fold-content">
+              <div class="fold-inner">
+                <div class="fold-row">
+                  <span class="fold-label">월요금 정가</span>
+                  <span class="fold-value">${won(basePrice)}</span>
+                </div>
+                <div class="fold-row">
+                  <span class="fold-label">할인 가능 금액</span>
+                  <span class="fold-value" style="color:var(--success)">${won(breakdown.net)}</span>
+                </div>
+                <div class="fold-row" style="padding-top:12px;border-top:1px solid #1c2532">
+                  <span class="fold-label" style="font-weight:600">최종 요금</span>
+                  <span class="fold-value" style="font-size:16px;color:var(--success);font-weight:600">${won(netFinalPrice)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      
+      // 2-2. 모바일 할인 (breakdown.mobile > 0일 때만)
+      if(breakdown.mobile > 0) {
+        const mobileLines = bestProgram.mobile_lines || [];
+        const linesWithDiscount = mobileLines.filter(line => line.discount > 0);
+        
+        let mobileDetailHtml = '';
+        if(linesWithDiscount.length > 0) {
+          linesWithDiscount.forEach((line, i) => {
+            const lineLabel = i === 0 && I.mobile_provider_self ? '본인' : `가족${i}`;
+            const isAssumed = line.amount === 'UNKNOWN' || line.amount === assumedBy(line.provider);
+            const amountDisplay = isAssumed ? `${won(line.amount)} (가정값)` : won(line.amount);
+            const finalAmount = line.amount - line.discount;
+            
+            mobileDetailHtml += `
+              <div class="fold-row">
+                <div>
+                  <div style="font-size:14px;margin-bottom:4px">${lineLabel} (${line.provider})</div>
+                  <div style="font-size:12px;color:var(--muted)">
+                    ${amountDisplay} → 할인 ${won(line.discount)} → <span style="color:var(--success)">최종 ${won(finalAmount)}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        }
+        
+        bestHtml += `
+          <div class="fold-box" id="fold-mobile">
+            <div class="fold-header" onclick="toggleFold('fold-mobile')">
+              <div>
+                <span class="fold-title">모바일 할인</span>
+                <span class="fold-icon">▶</span>
+              </div>
+              <span class="fold-amount">${won(breakdown.mobile)} 할인 가능</span>
+            </div>
+            <div class="fold-content">
+              <div class="fold-inner">
+                ${mobileDetailHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      
+      // 2-3. 인터넷 추가회선 할인 (breakdown.extra > 0일 때만)
+      if(breakdown.extra > 0) {
+        const extraLines = I.other_internet_lines || [];
+        let extraDetailHtml = '';
+        
+        if(extraLines.length > 0) {
+          // 추가회선별로 할인액을 균등 분배 (실제로는 각 회선에 동일한 할인이 적용될 가능성이 높음)
+          const discountPerLine = Math.floor(breakdown.extra / extraLines.length);
+          
+          extraLines.forEach((line, i) => {
+            extraDetailHtml += `
+              <div class="fold-row">
+                <span class="fold-label">추가회선${i+1} (${line.speed})</span>
+                <span class="fold-value" style="color:var(--success)">${won(discountPerLine)}</span>
+              </div>
+            `;
+          });
+        }
+        
+        bestHtml += `
+          <div class="fold-box" id="fold-extra">
+            <div class="fold-header" onclick="toggleFold('fold-extra')">
+              <div>
+                <span class="fold-title">인터넷 추가회선 할인</span>
+                <span class="fold-icon">▶</span>
+              </div>
+              <span class="fold-amount">${won(breakdown.extra)} 할인 가능</span>
+            </div>
+            <div class="fold-content">
+              <div class="fold-inner">
+                ${extraDetailHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      
+      $('#bestProgram').innerHTML = bestHtml;
+    } else {
+      $('#bestProgram').innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">적용 가능한 결합할인이 없습니다.</div>';
     }
+    
+    // 2-4. 다른 할인 옵션
     if(result && result.alternatives && result.alternatives.length > 0) {
       $('#alternatives').classList.remove('hide');
       const altHtml = result.alternatives.map(alt => {
-        const altDiscount = alt.total || 0;
-        const altFinal = basePrice - altDiscount;
+        const altBreakdown = alt.breakdown || {};
+        const breakdownDetails = [];
+        if(altBreakdown.net > 0) breakdownDetails.push(`인터넷 메인회선: ${won(altBreakdown.net)}`);
+        if(altBreakdown.mobile > 0) breakdownDetails.push(`모바일: ${won(altBreakdown.mobile)}`);
+        if(altBreakdown.extra > 0) breakdownDetails.push(`추가회선: ${won(altBreakdown.extra)}`);
+        
         return `
-          <div style="padding:8px;background:#0e141d;border:1px solid #2a3650;border-radius:8px;margin-bottom:6px;font-size:13px">
-            <div style="display:flex;justify-content:space-between">
-              <span>${alt.program}</span>
-              <span style="color:var(--success)">할인 ${won(altDiscount)}</span>
+          <div style="padding:10px;background:#0e141d;border:1px solid #2a3650;border-radius:8px;margin-bottom:6px;font-size:13px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span style="font-weight:500">${alt.program}</span>
+              <span style="color:var(--success);font-weight:600">총 ${won(alt.total || 0)}</span>
             </div>
-            <div style="color:var(--muted);font-size:12px;margin-top:4px">
-              최종 요금: ${won(altFinal)}
+            <div style="color:var(--muted);font-size:12px">
+              ${breakdownDetails.join(' / ')}
             </div>
           </div>
         `;
@@ -1742,7 +1922,7 @@ function showResult() {
       $('#alternatives').classList.add('hide');
     }
     
-    // 제휴카드 할인 정보 표시
+    // 3. 제휴카드 할인 정보 표시
     const affiliateCardDiv = $('#affiliateCard');
     const affiliateContent = $('#affiliateContent');
     if(affiliateCardDiv && affiliateContent && I.internet_provider) {
@@ -1775,7 +1955,7 @@ function showResult() {
       }
     }
     
-    // 혜택 진단 카드 표시
+    // 4. 혜택 진단 카드 표시
     const benefitCardDiv = $('#benefitCard');
     const benefitContent = $('#benefitContent');
     if(benefitCardDiv && benefitContent && basePlan) {
@@ -1891,10 +2071,12 @@ function resetAll() {
   const result = $('#result');
   const affiliateCard = $('#affiliateCard');
   const benefitCard = $('#benefitCard');
+  const actionButtons = $('#actionButtons');
   if(wizard) wizard.classList.remove('hide');
   if(result) result.classList.add('hide');
   if(affiliateCard) affiliateCard.classList.add('hide');
   if(benefitCard) benefitCard.classList.add('hide');
+  if(actionButtons) actionButtons.classList.add('hide');
   render();
 }
 
@@ -1980,49 +2162,22 @@ function setupEventHandlers() {
       modal.classList.remove('hide');
     };
   }
-  const detailBtn = $('#detailBtn');
-  if(detailBtn) {
-    detailBtn.onclick = function() {
-      const modal = $('#detailModal');
-      const content = $('#detailContent');
-      if(!state._lastProgram) {
-        content.innerHTML = '할인 내역이 없습니다.';
-        modal.classList.remove('hide');
-        return;
-      }
-      const prog = state._lastProgram;
-      const breakdown = prog.breakdown || {};
-      let html = `<h3 style="font-size:15px;margin-bottom:12px">${prog.program}</h3>`;
-      html += `<table style="width:100%;font-size:13px">`;
-      if(breakdown.net > 0) {
-        html += `<tr><td style="padding:6px">인터넷 할인</td><td style="text-align:right;padding:6px">${won(breakdown.net)}</td></tr>`;
-      }
-      if(breakdown.mobile > 0) {
-        html += `<tr><td style="padding:6px">모바일 할인</td><td style="text-align:right;padding:6px">${won(breakdown.mobile)}</td></tr>`;
-      }
-      if(breakdown.extra > 0) {
-        html += `<tr><td style="padding:6px">추가회선 할인</td><td style="text-align:right;padding:6px">${won(breakdown.extra)}</td></tr>`;
-      }
-      html += `<tr style="border-top:1px solid var(--line);font-weight:600">`;
-      html += `<td style="padding:6px">총 할인액</td><td style="text-align:right;padding:6px;color:var(--success)">${won(prog.total)}</td></tr>`;
-      html += `</table>`;
-      const mobileLines = state._lastMobileLines || prog.mobile_lines || [];
-      if(mobileLines.length > 0) {
-        const linesWithDiscount = mobileLines.filter(line => line.discount > 0);
-        if(linesWithDiscount.length > 0) {
-          html += `<div class="hr"></div>`;
-          html += `<div style="font-size:12px;color:var(--muted)">`;
-          html += `<strong>모바일 회선별 할인:</strong><br>`;
-          linesWithDiscount.forEach((line, i) => {
-            const amt = line.amount === 'UNKNOWN' ? '(가정값)' : won(line.amount);
-            html += `· 회선 ${i+1} (${line.provider} ${amt}): ${won(line.discount)} 할인<br>`;
-          });
-          html += `</div>`;
-        }
-      }
-      content.innerHTML = html;
-      modal.classList.remove('hide');
-    };
+}
+
+// 폴딩 박스 토글 (전역)
+window.toggleFold = function(foldId) {
+  const foldBox = document.querySelector(`#${foldId}`);
+  if(!foldBox) return;
+  
+  const content = foldBox.querySelector('.fold-content');
+  const icon = foldBox.querySelector('.fold-icon');
+  
+  if(content.classList.contains('open')) {
+    content.classList.remove('open');
+    icon.classList.remove('open');
+  } else {
+    content.classList.add('open');
+    icon.classList.add('open');
   }
 }
 
